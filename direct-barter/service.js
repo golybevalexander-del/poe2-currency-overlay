@@ -3,6 +3,7 @@ const { scan, neighbors, sortRows, resolveItem } = require('./scanner');
 const { UA } = require('./provider');
 const mapping = require('../cx-map.json');
 const catalog = require('../cx-catalog.json');
+const { buildMovers, windows } = require('./movers');
 
 class BarterService {
   constructor(provider, { now = Date.now, fetchImpl = fetch } = {}) {
@@ -94,6 +95,28 @@ class BarterService {
       items: [...items.values()].sort((a, b) => a.text.localeCompare(b.text) || a.id.localeCompare(b.id)),
       selectedId, rows: selectedId ? sortRows(neighbors(graph, selectedId, mapping), direction) : [],
       notice: 'Historical / Recent recorded markets. Current availability is unknown. No indirect routes were considered for membership.'
+    };
+  }
+
+  async movers({ league }) {
+    if (typeof league !== 'string' || !league.trim() || league.length > 150) throw new Error('A specific league is required');
+    const endHour = Math.floor(this.now() / 3600000) * 3600;
+    const window = windows(endHour), requestedHours = [...window.recentHours, ...window.priorHours];
+    const [results, metadata] = await Promise.all([
+      Promise.allSettled(requestedHours.map((hour) => this.provider.hour(hour))),
+      this.enrich(league)
+    ]);
+    const covered = results.filter((result) => result.status === 'fulfilled').map((result) => result.value);
+    const errors = results.flatMap((result, index) => result.status === 'rejected' ?
+      [{ hour: requestedHours[index], error: result.reason.message }] : []);
+    if (metadata.warning) errors.push({ source: 'metadata', error: metadata.warning });
+    try { await this.provider.prune(); }
+    catch (err) { errors.push({ source: 'cache', error: `Cache pruning failed: ${err.message}` }); }
+    return {
+      schemaVersion: 1, source: 'GGG historical Currency Exchange digests', league, fetchedAt: this.now(),
+      requestedHours, coveredHours: covered.map((hour) => hour.hour).sort((a, b) => a - b),
+      partial: covered.length !== requestedHours.length, unavailable: !covered.length,
+      errors, ...buildMovers(covered, league, endHour, metadata.items)
     };
   }
 }

@@ -1,0 +1,2462 @@
+{
+  "schemaVersion": 1,
+  "source": "https://poe2db.tw/us/Currency_Exchange",
+  "retrievedAt": "2026-12-09T21:31:26.903663+00:00",
+  "sourceSha256": "17cbef5b8b648e7bce7248e0734b939ab3c86ac73a612189742746e44e507bfa",
+  "identityExportCommit": "4eb0262760c83dde068921479bfa689bb9d576cd",
+  "identityMatching": "Unique exact existing exchange-catalog name first; otherwise unique exact RePoE base-item name. This avoids same-name quest aliases without guessing.",
+  "notice": "Community game-derived category snapshot, not an official GGG export. Raw category IDs and league-enabled flags are unavailable; selector keys are internal stable labels. Membership and ranking always come from GGG market records.",
+  "categories": [
+    {
+      "key": "currency",
+      "label": "Currency",
+      "sections": [
+        {
+          "key": "currency:currency",
+          "label": "Currency",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddModToMagic"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddModToMagic2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddModToMagic3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeToMagic"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeToMagic2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeToMagic3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRare3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddModToRare"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddModToRare2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddModToRare3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyRerollRare"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyRerollRare2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyRerollRare3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyCorrupt"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeToRare"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyModValues"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeRandomly"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyRemoveMod"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddEquipmentSocket"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyFractureRare"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyHinekorasLock"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyDuplicate"
+            },
+            {
+              "id": "Metadata/Items/Currency/StrongboxKey"
+            }
+          ]
+        },
+        {
+          "key": "currency:jewellers-currency",
+          "label": "Jewellers' Currency",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddSkillGemSocket3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddSkillGemSocket4"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddSkillGemSocket5"
+            }
+          ]
+        },
+        {
+          "key": "currency:currency-shards",
+          "label": "Currency Shards",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeToMagicShard"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeMagicToRareShard"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyAddEquipmentSocketShard"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeRandomlyShard"
+            }
+          ]
+        },
+        {
+          "key": "currency:quality-currency",
+          "label": "Quality Currency",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyArmourQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyWeaponQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyMagicQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyFlaskQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGemQuality"
+            }
+          ]
+        },
+        {
+          "key": "currency:identification-currency",
+          "label": "Identification Currency",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyIdentification"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "essences",
+      "label": "Essences",
+      "sections": [
+        {
+          "key": "essences:lesser-essences",
+          "label": "Lesser Essences",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceLife"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceMana"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceDefences"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssencePhysical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceFire"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceFireResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceCold"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceColdResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceLightning"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceLightningResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceChaos"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceAlly"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceAttack"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceSpeed"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceSpeedCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceAttribute"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceCritical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyLesserEssenceRarity"
+            }
+          ]
+        },
+        {
+          "key": "essences:essences",
+          "label": "Essences",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceLife"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceMana"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceDefences"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssencePhysical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceFire"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceFireResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceCold"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceColdResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceLightning"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceLightningResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceChaos"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceAlly"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceAttack"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceSpeed"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceSpeedCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceAttribute"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceCritical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyEssenceRarity"
+            }
+          ]
+        },
+        {
+          "key": "essences:greater-essences",
+          "label": "Greater Essences",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceLife"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceMana"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceDefences"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttribute"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceFire"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceFireResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceCold"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceColdResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightning"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceLightningResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssencePhysical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceAttack"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceChaos"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceAlly"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeed"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceSpeedCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceCritical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyGreaterEssenceRarity"
+            }
+          ]
+        },
+        {
+          "key": "essences:perfect-essences",
+          "label": "Perfect Essences",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceLife"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceMana"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceDefences"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssencePhysical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceFire"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceFireResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceCold"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceColdResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightning"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceLightningResist"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceChaos"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceAlly"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttack"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeed"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceSpeedCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceAttribute"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceCritical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyPerfectEssenceRarity"
+            }
+          ]
+        },
+        {
+          "key": "essences:corrupted-essences",
+          "label": "Corrupted Essences",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceHysteria"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceDelirium"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceHorror"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceInsanity"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceAbyss"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyCorruptedEssenceBreach"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "delirium",
+      "label": "Delirium",
+      "sections": [
+        {
+          "key": "delirium:delirium",
+          "label": "Delirium",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyAfflictionShard"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/CurrencyAfflictionFragment"
+            },
+            {
+              "id": "Metadata/Items/Currency/Delirium/DeliriumPinnacleKey"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/AugmentAnoint"
+            }
+          ]
+        },
+        {
+          "key": "delirium:liquid-emotions",
+          "label": "Liquid Emotions",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion1"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion2"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion3"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion4"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion5"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion6"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion7"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion8"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion9"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotion10"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost1"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost2"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost3"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost4"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost5"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost6"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost7"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost8"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost9"
+            },
+            {
+              "id": "Metadata/Items/Currency/DistilledEmotionTimeLost10"
+            },
+            {
+              "id": "Metadata/Items/Currency/EndgameDistilledEmotion1"
+            },
+            {
+              "id": "Metadata/Items/Currency/EndgameDistilledEmotion2"
+            },
+            {
+              "id": "Metadata/Items/Currency/EndgameDistilledEmotion3"
+            },
+            {
+              "id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost1"
+            },
+            {
+              "id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost2"
+            },
+            {
+              "id": "Metadata/Items/Currency/EndgameDistilledEmotionTimeLost3"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "breach",
+      "label": "Breach",
+      "sections": [
+        {
+          "key": "breach:breach",
+          "label": "Breach",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyBreachShard"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/CurrencyBreachFragment"
+            }
+          ]
+        },
+        {
+          "key": "breach:catalysts",
+          "label": "Catalysts",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityLife"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityMana"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityDefences"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttribute"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityFire"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityCold"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityLightning"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityPhysical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityAttack"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityChaos"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualitySpeed"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelleryQualityMinion"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityLife"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityMana"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityDefences"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityPhysical"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityFire"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityCold"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityLightning"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityChaos"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityAttack"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityCaster"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualitySpeed"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityAttribute"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyJewelQualityMinion"
+            }
+          ]
+        },
+        {
+          "key": "breach:pinnacle-fragments",
+          "label": "Pinnacle Fragments",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/Breach/BreachPinnacleKey"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "abyss",
+      "label": "Abyss",
+      "sections": [
+        {
+          "key": "abyss:abyssal-bones",
+          "label": "Abyssal Bones",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketWeaponLow"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketWeapon"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketWeaponHigh"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketArmourLow"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketArmour"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketArmourHigh"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketJewelleryLow"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketJewellery"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketJewelleryHigh"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketJewel"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketWaystone"
+            },
+            {
+              "id": "Metadata/Items/Currency/AbyssalBenchTicketBreach"
+            }
+          ]
+        },
+        {
+          "key": "abyss:omens",
+          "label": "Omens",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/OmenOnAbyssRerollOptions"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod1"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod2"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAbyssGuarenteeLichTypeMod3"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAbyssVeilAllAndCorrupt"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAnnulRemoveAbyssMod"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAbyssAddPrefixes"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAbyssAddSuffixes"
+            }
+          ]
+        },
+        {
+          "key": "abyss:pinnacle-fragments",
+          "label": "Pinnacle Fragments",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/Abyss/AbyssPinnacleKey"
+            }
+          ]
+        },
+        {
+          "key": "abyss:abyssal-eyes",
+          "label": "Abyssal Eyes",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/AmanamusGaze"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TecrodsGaze"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/KurgalsGaze"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/UlamansGaze"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "atziri-s-temple",
+      "label": "Atziri's Temple",
+      "sections": [
+        {
+          "key": "atziri-s-temple:currency",
+          "label": "Currency",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionDoubleCorrupt"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionDoubleCorruptGem"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionModifySoulCore"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionCorruptTablet"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionMutateUnique"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionMutateCorruptionEnchantWeapon"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionMutateCorruptionEnchantArmour"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionMutateCorruptionEnchantJewellery"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionMutateCorruptionEnchantJewel"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionWeaponOrArmourQualityHigh"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionMartialWeaponQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionCasterWeaponQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionJewelleryQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionExtractAllSocketablesCurrency"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyIncursionVaalIncubator"
+            }
+          ]
+        },
+        {
+          "key": "atziri-s-temple:soul-cores",
+          "label": "Soul Cores",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/ThesisOfBlood"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/ThesisOfSacrifice"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/ThesisOfSouls"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/ThesisOfExperiments"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "fragments",
+      "label": "Fragments",
+      "sections": [
+        {
+          "key": "fragments:ultimatum-fragments",
+          "label": "Ultimatum Fragments",
+          "items": [
+            {
+              "id": "Metadata/Items/Ultimatum/TrialmasterKey1"
+            },
+            {
+              "id": "Metadata/Items/Ultimatum/TrialmasterKey2"
+            },
+            {
+              "id": "Metadata/Items/Ultimatum/TrialmasterKey3"
+            }
+          ]
+        },
+        {
+          "key": "fragments:pinnacle-fragments",
+          "label": "Pinnacle Fragments",
+          "items": [
+            {
+              "id": "Metadata/Items/Pinnacle/BurningMonolithKey1"
+            },
+            {
+              "id": "Metadata/Items/Pinnacle/BurningMonolithKey2"
+            },
+            {
+              "id": "Metadata/Items/Pinnacle/BurningMonolithKey3"
+            },
+            {
+              "id": "Metadata/Items/Pinnacle/MothersoulEgg"
+            },
+            {
+              "id": "Metadata/Items/Pinnacle/MothersoulEmbryo"
+            },
+            {
+              "id": "Metadata/Items/Pinnacle/MothersoulCombined"
+            },
+            {
+              "id": "Metadata/Items/Pinnacle/RitualPinnacleEffigyPiece"
+            }
+          ]
+        },
+        {
+          "key": "fragments:reliquary-keys",
+          "label": "Reliquary Keys",
+          "items": [
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyWorldDrop"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyBreach"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyUltimatum"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyRitual"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyDelirium"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyExpedition"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyPinnacle"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeySanctumRelic2"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeySanctumRelic3"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeySanctumRelic4"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeySanctumRelic5"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeySanctumRelic6"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/VaultKeyAzmeriSpirits"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "runes",
+      "label": "Runes",
+      "sections": [
+        {
+          "key": "runes:runes",
+          "label": "Runes",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/RuneFireLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneFire"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneFireGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneColdLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneCold"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneColdGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLightningLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLightning"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLightningGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneEnhanceLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneEnhance"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneEnhanceGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLifeLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLife"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLifeGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneManaLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneMana"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneManaGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneAccuracyLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneAccuracy"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneAccuracyGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLifeRecoveryLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLifeRecovery"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLifeRecoveryGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneManaRecoveryLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneManaRecovery"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneManaRecoveryGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStunLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStun"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStunGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStrengthLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStrength"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStrengthGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneDexterityLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneDexterity"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneDexterityGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneIntelligenceLesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneIntelligence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneIntelligenceGreater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneUpgrade"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard1Lesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard1Normal"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard1Greater"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard2Lesser"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard2Normal"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard2Greater"
+            }
+          ]
+        },
+        {
+          "key": "runes:perfect-runes",
+          "label": "Perfect Runes",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/RuneFirePerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneColdPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLightningPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneEnhancePerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLifePerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneManaPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneLifeRecoveryPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneManaRecoveryPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStunPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneAccuracyPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneStrengthPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneDexterityPerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneIntelligencePerfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard1Perfect"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWard2Perfect"
+            }
+          ]
+        },
+        {
+          "key": "runes:greater-runes",
+          "label": "Greater Runes",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial1"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial2"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial3"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial4"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial13"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial21"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial22"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial23"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial7"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial19"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial5"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial6"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial25"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial14"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial10"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial18"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial12"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial11"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial24"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial15"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial16"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial17"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial20"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial8"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneSpecial9"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients1"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients2"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients3"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients4"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients5"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients6"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients7"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients8"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients9"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients10"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients11"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients12"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients13"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients14"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients15"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients16"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients17"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients18"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients19"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients20"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients21"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients22"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients23"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients24"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients25"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneOfTheAncients26"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial1"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial2"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial3"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial4"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial8"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial9"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial10"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial13"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial14"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial15"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial16"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial18"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial19"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial20"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial21"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial23"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWardSpecial24"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingAdditionalSuffix"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingCreateJewelSocket"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingAdditionalCraftedMod"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/EmergentVigour"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/EmergentPossibility"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/EmergentProtection"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/EmergentInstinct"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingTimeInfluence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingMarksmanInfluence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingBerserkerInfluence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingDestructionInfluence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingSoulInfluence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingDecayInfluence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneWarpingOlrothsLegacy"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneConvertFire"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneConvertCold"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneConvertLightning"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/RuneConvertChaos"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "ritual",
+      "label": "Ritual",
+      "sections": [
+        {
+          "key": "ritual:omens",
+          "label": "Omens",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/OmenOnAlchemyMaximumPrefixes"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAlchemyMaximumSuffixes"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnRegalPrefix"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnRegalSuffix"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnRegalAddExistingModType"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnLowLifeRecoverCharges"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnLowLifeFullyHeal"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnVaalRemoveDoNothingOutcome"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnDeathPreventExpLoss"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnExaltAddPrefixes"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnExaltAddSuffixes"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnExaltAddExistingModType"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnExaltConsumeQuality"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAnnulRemoveTwoMods"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChaosLowestLevelMod"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChaosPrefix"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChaosSuffix"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChaosMapItemRarity"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChaosMapPackSize"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChaosMapMonsterRarity"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChaosMapMonsterEffectiveness"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAnnulRemovePrefixes"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnAnnulRemoveSuffixes"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChanceNotDestroy"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnChanceAncientOrb"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnPerfectEssenceSuffix"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnPerfectEssencePrefix"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnExaltAddTwoMods"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnDivineRerollImplicits"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenOnDivineSanctify"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenGambleNoGoldCost"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenSellVendorRandomise"
+            }
+          ]
+        },
+        {
+          "key": "ritual:special-omens",
+          "label": "Special Omens",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/OmenShrineAdditionalEffect"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenTormentedMonsterReleased"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenRogueExileSummonsPartyMember"
+            },
+            {
+              "id": "Metadata/Items/Currency/OmenStrongboxOpenableAgain"
+            }
+          ]
+        },
+        {
+          "key": "ritual:pinnacle-fragments",
+          "label": "Pinnacle Fragments",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/Ritual/RitualPinnacleKey"
+            },
+            {
+              "id": "Metadata/Items/MapFragments/CurrencyRitualBossFragment"
+            }
+          ]
+        },
+        {
+          "key": "ritual:ritual",
+          "label": "Ritual",
+          "items": [
+            {
+              "id": "Metadata/Items/MapFragments/CurrencyWildwoodFragment"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "soul-cores",
+      "label": "Soul Cores",
+      "sections": [
+        {
+          "key": "soul-cores:soul-cores",
+          "label": "Soul Cores",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreElemental"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreChaos"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreBleed"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreMaxLife"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreMaxMana"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreEnlighten"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreIgnite"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreFreeze"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreShock"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpeed"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreCrit"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreStrength"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreDexterity"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreIntelligence"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreLight"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial4"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial1"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial2"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial3"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial8"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial9"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial10"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial15"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial14"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial13"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial12"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial5"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial6"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial7"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial11"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial16"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial17"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial18"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial19"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial20"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial21"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial22"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial23"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial24"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial25"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial26"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial27"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial28"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial29"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial30"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial31"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/SoulCoreSpecial32"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "idols",
+      "label": "Idols",
+      "sections": [
+        {
+          "key": "idols:idols",
+          "label": "Idols",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/TalismanBear"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanMonkey"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanStag"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanBoar"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSnake"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanWolf"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanCat"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanOwl"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanOx"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanFox"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanRabbit"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSpecial2"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSpecial6"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSpecial4"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSpecial5"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSpecial7"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSpecial1"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/TalismanSpecial3"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolSpecial1"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolSpecial2"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolSpecial3"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolSpecial4"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolSpecial5"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolSpecial6"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolSpecial7"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolPanther"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolHawk"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolStoat"
+            }
+          ]
+        },
+        {
+          "key": "idols:ritual",
+          "label": "Ritual",
+          "items": [
+            {
+              "id": "Metadata/Items/SoulCores/IdolCorrupted1"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolCorrupted2"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/IdolCorrupted3"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/CarvedCunning"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/CarvedMajesty"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/CarvedMischief"
+            },
+            {
+              "id": "Metadata/Items/SoulCores/CarvedTenacity"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "uncut-gems",
+      "label": "Uncut Gems",
+      "sections": [
+        {
+          "key": "uncut-gems:uncut-support-gems",
+          "label": "Uncut Support Gems",
+          "items": [
+            {
+              "id": "Metadata/Items/Gems/SupportGemUncut1",
+              "level": 1
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemUncut2",
+              "level": 2
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemUncut3",
+              "level": 3
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemUncut4",
+              "level": 4
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemUncut5",
+              "level": 5
+            }
+          ]
+        },
+        {
+          "key": "uncut-gems:uncut-reservation-gems",
+          "label": "Uncut Reservation Gems",
+          "items": [
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut4",
+              "level": 4
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut5",
+              "level": 5
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut6",
+              "level": 6
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut7",
+              "level": 7
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut8",
+              "level": 8
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut9",
+              "level": 9
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut10",
+              "level": 10
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut11",
+              "level": 11
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut12",
+              "level": 12
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut13",
+              "level": 13
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut14",
+              "level": 14
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut15",
+              "level": 15
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut16",
+              "level": 16
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut17",
+              "level": 17
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut18",
+              "level": 18
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut19",
+              "level": 19
+            },
+            {
+              "id": "Metadata/Items/Gems/ReservationGemUncut20",
+              "level": 20
+            }
+          ]
+        },
+        {
+          "key": "uncut-gems:uncut-skill-gems",
+          "label": "Uncut Skill Gems",
+          "items": [
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut1",
+              "level": 1
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut2",
+              "level": 2
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut3",
+              "level": 3
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut4",
+              "level": 4
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut5",
+              "level": 5
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut6",
+              "level": 6
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut7",
+              "level": 7
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut8",
+              "level": 8
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut9",
+              "level": 9
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut10",
+              "level": 10
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut11",
+              "level": 11
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut12",
+              "level": 12
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut13",
+              "level": 13
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut14",
+              "level": 14
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut15",
+              "level": 15
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut16",
+              "level": 16
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut17",
+              "level": 17
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut18",
+              "level": 18
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut19",
+              "level": 19
+            },
+            {
+              "id": "Metadata/Items/Gems/SkillGemUncut20",
+              "level": 20
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "expedition",
+      "label": "Expedition",
+      "sections": [
+        {
+          "key": "expedition:fluxes",
+          "label": "Fluxes",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel5"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel6"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel7"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel8"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel9"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel10"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel11"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel12"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel13"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel14"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel15"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel16"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel17"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel18"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel19"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencySetKalguuranSkillGemLevel20"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyArcaneFluxFire"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyArcaneFluxCold"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyArcaneFluxLightning"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyArcaneFluxChaos"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyUpgradeInherentTo20"
+            }
+          ]
+        },
+        {
+          "key": "expedition:expedition",
+          "label": "Expedition",
+          "items": [
+            {
+              "id": "Metadata/Items/Expedition/Expedition2Logbook"
+            },
+            {
+              "id": "Metadata/Items/Currency/Expedition/ExpeditionPinnacleKeyShard"
+            },
+            {
+              "id": "Metadata/Items/Currency/Expedition/ExpeditionPinnacleKey"
+            }
+          ]
+        },
+        {
+          "key": "expedition:omens",
+          "label": "Omens",
+          "items": [
+            {
+              "id": "Metadata/Items/Expedition/Expedition2LogbookSpecial"
+            },
+            {
+              "id": "Metadata/Items/Expedition/Expedition2LogbookMedved"
+            },
+            {
+              "id": "Metadata/Items/Expedition/Expedition2LogbookVorana"
+            },
+            {
+              "id": "Metadata/Items/Expedition/Expedition2LogbookUhtred"
+            },
+            {
+              "id": "Metadata/Items/Expedition/Expedition2LogbookOlroth"
+            }
+          ]
+        },
+        {
+          "key": "expedition:verisium",
+          "label": "Verisium",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumMetal1"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumMetal2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique1"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumMetalUnique4"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyRerollRemnant"
+            }
+          ]
+        },
+        {
+          "key": "expedition:alloys",
+          "label": "Alloys",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy1"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy2"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy3"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy4"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy5"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy6"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy7"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy8"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy9"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy10"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy11"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy12"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumAlloy13"
+            }
+          ]
+        },
+        {
+          "key": "expedition:starlit-ore",
+          "label": "Starlit Ore",
+          "items": [
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumOreUniqueSerlesGrit"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumOreUniqueEyesOfTheRunefather"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumOreUniqueTheUnleashed"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumOreUniqueEventidePetals"
+            },
+            {
+              "id": "Metadata/Items/Currency/CurrencyVerisiumOreUniqueStolvarheim"
+            }
+          ]
+        }
+      ]
+    },
+    {
+      "key": "gems",
+      "label": "Gems",
+      "sections": [
+        {
+          "key": "gems:lineage-support-gems",
+          "label": "Lineage Support Gems",
+          "items": [
+            {
+              "id": "Metadata/Items/Gems/SupportGemAtaluiBloodletting"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemEinharsBeastrite"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemBrutusBrain"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemUruksSmelting"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemCorruptingCryThree"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemVilentasPropulsion"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemAilithLineage"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemTecrodsRevenge"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemDoedresUndoing"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemCombatReload"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemAmmoConservationFour"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemKaomsMadness"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemWildshardsThree"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemFlukeTwo"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemRomirasRequital"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemHardyTotemsThree"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemPietysMercy"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemDiallasDesire"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemKalisasCrescendo"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemKulemaksDominion"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemAmanamusTithe"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemXophsPyre"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemEshsRadiance"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemTulsStillness"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemUulNetolsEmbrace"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemRakiatasFlow"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemGarukhansResolve"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemTasaliosRhythm"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemTacatisIre"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemRigwaldsFerocity"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemKhatalsRejuvenation"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemBhatairsVengeance"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemUhtredsExodus"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemUhtredsOmen"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemUhtredsAugury"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemDaressosPassion"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemAhnsCitadel"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemAtzirisAllure"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemHayoxisFulmination"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemZarokhsRefrain"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemKurgalsLeash"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemVarashtasBlessing"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemArbitersIgnition"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemArakaalisLust"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemXibaquasRending"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemGuatelitzi"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemAtzirisCommunion"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemAtzirisImpatience"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemZerphisLegacy"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemZarokhsRevolt"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemOisinsOath"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemGreatwood"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemMorganasTempest"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemEonyrsThunder"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemHelbrymsHide"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemHerDeclaration"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemPrototypeSeventeen"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemSeraphsHeart"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemUhtredsRite"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemTrickstersShard"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemArbitersReach"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemTangmazusThurible"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemEshsProwess"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemBreachlordsRift"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemBreachlordsAmalgam"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemVruunsAftermath"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemVruunsInevitability"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemUhtredsConstellation"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemMedvedsFelling"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemVoranasSiege"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemStyrnsMountain"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemStyrnsFerocity"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemCathasBrilliance"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemMorrigansInsight"
+            },
+            {
+              "id": "Metadata/Items/Gem/SupportGemTulsAvalanche"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportGemOlrothsHubris"
+            },
+            {
+              "id": "Metadata/Items/Gems/SupportOlrothsConviction"
+            }
+          ]
+        }
+      ]
+    }
+  ]
+}

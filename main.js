@@ -289,9 +289,11 @@ const DEFAULT_CONFIG = {
   lastTab: 'currency',   // tab to reopen on (remembered across restarts)
   // user's tab-bar order (drag to reorder). Unknown/missing keys fall back to
   // the built-in order, so adding a tab in a future version can't break it.
-  tabOrder: ['currency', 'barter', 'items', 'desec', 'networth', 'regex', 'grandex'],
+  tabOrder: ['currency', 'barter', 'movers', 'items', 'desec', 'networth', 'regex', 'grandex'],
   showBarterTab: true,
   barterMode: 'sell',
+  showMoversTab: true,
+  moversSettings: null,
 
   // fresh installs start empty: the first-run tutorial builds the Exalted bucket
   // hands-on; skipping the tutorial seeds the standard bucket instead (renderer)
@@ -1405,7 +1407,24 @@ ipcMain.handle('get-cx-catalog', () => CX_CATALOG);
 
 const { HourProvider } = require('./direct-barter/provider');
 const { BarterService } = require('./direct-barter/service');
+const { options: moversOptions } = require('./direct-barter/movers');
+const MoversModel = require('./renderer/market-movers-model');
 const directBarter = new BarterService(new HourProvider(path.join(app.getPath('userData'), 'direct-barter-hours')));
+ipcMain.handle('market-movers-options', () => ({
+  ...moversOptions, settings: MoversModel.settings(config.moversSettings, moversOptions.categories)
+}));
+ipcMain.handle('set-market-movers-settings', (_e, value) => {
+  config.moversSettings = MoversModel.settings(value, moversOptions.categories);
+  saveConfig();
+  return config.moversSettings;
+});
+ipcMain.handle('market-movers', async () => {
+  try { return await directBarter.movers({ league: await resolveLeague() }); }
+  catch (err) {
+    console.error('Market Movers:', err);
+    return { error: err.message };
+  }
+});
 ipcMain.handle('direct-barter', async (_e, args = {}) => {
   try {
     const league = args.league || await resolveLeague();
@@ -3180,6 +3199,7 @@ ipcMain.handle('set-tab-shown', (_e, which, shown) => {
   else if (which === 'networth') config.showNetWorthTab = !!shown;
   else if (which === 'desec') config.showDesecrateTab = !!shown;
   else if (which === 'barter') config.showBarterTab = !!shown;
+  else if (which === 'movers') config.showMoversTab = !!shown;
   else return false;
   saveConfig();
   return true;
@@ -3401,7 +3421,7 @@ ipcMain.on('active-tab', (_e, which) => {
   const wasActive = currencyTabActive;
   currencyTabActive = which === 'currency';
   // remember the tab so the app reopens on it next launch
-  if (config && ['currency', 'items', 'desec', 'barter'].includes(which) && config.lastTab !== which) {
+  if (config && ['currency', 'items', 'desec', 'barter', 'movers'].includes(which) && config.lastTab !== which) {
     config.lastTab = which;
     saveConfig();
   }

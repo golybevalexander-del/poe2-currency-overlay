@@ -47,8 +47,9 @@ for the lowest first. Sorting uses raw quantities, never abbreviated strings;
 unknown or invalid volume stays last in both directions. Sorting is retained
 through Buy/Sell changes and refresh, and is recorded in the JSON export.
 
-The title-bar refresh button refreshes both Currency and Direct Barter,
-regardless of the visible tab. It preserves the selected item, history window,
+The title-bar refresh button refreshes Currency, Direct Barter and an already
+opened [Market Movers](MARKET-MOVERS.md) tab, regardless of the visible tab.
+It preserves the selected item, history window,
 Buy/Sell mode, filters and sorting. Repeated general refreshes do not start
 overlapping Direct Barter requests; its own Refresh button remains available.
 Completed cached hours are reused, not forcibly downloaded again.

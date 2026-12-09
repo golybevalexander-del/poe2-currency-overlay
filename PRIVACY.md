@@ -3,11 +3,12 @@
 This fork uses a separate `POE2 Direct Barter Fork` app/profile identity and does
 not migrate the upstream profile. Upstream automatic updates, remote feed
 switchover, feedback and sample submission endpoints are disabled.
-Direct Barter makes read-only public requests to GGG's `web.poecdn.com` hourly
+Direct Barter and Market Movers make read-only public requests to GGG's `web.poecdn.com` hourly
 Currency Exchange digests and `api.poe2scout.com` metadata/leagues endpoints.
 Completed-hour responses are cached locally under the fork profile for up to 72
 hours; JSON export is a user-initiated local download. Names/icons from Scout are
-not market evidence. No Direct Barter game automation is implemented.
+not market evidence. Market Movers' bundled category snapshot does not require
+runtime requests to its community source. Neither tab implements game automation.
 The following upstream policy is retained for attribution and describes the
 original application; the disabled submission/update behaviors do not apply to
 this fork.

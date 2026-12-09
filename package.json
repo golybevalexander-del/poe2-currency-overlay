@@ -1,6 +1,6 @@
 {
   "name": "poe2-direct-barter-fork",
-  "version": "3.0.7-barter.1",
+  "version": "3.0.7-barter.2",
   "description": "Hotkey-toggled currency price overlay for Path of Exile 2 - live rates, arbitrage signals, 7d trends",
   "main": "main.js",
   "scripts": {
@@ -18,7 +18,8 @@
     "test:reprice": "node dev/test-reprice-rules.js",
     "test:barter": "node --test direct-barter/*.test.js",
     "test:barter-smoke": "electron scripts/smoke-direct-barter.js",
-    "test:barter-ux": "electron scripts/smoke-barter-ux.js"
+    "test:barter-ux": "electron scripts/smoke-barter-ux.js",
+    "test:movers-ux": "electron scripts/smoke-market-movers.js"
   },
   "build": {
     "appId": "com.golybevalexander.poe2directbarter",

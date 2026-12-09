@@ -4,11 +4,12 @@
 
 # POE2 Currency Overlay
 
-**Direct Barter fork:** this checkout adds a separate historical Direct Barter tab.
-See [Direct Barter usage and Windows testing](docs/DIRECT-BARTER.md). It uses an
+**Direct Barter fork:** this checkout adds separate historical Direct Barter and
+Market Movers tabs. See [Direct Barter usage and Windows testing](docs/DIRECT-BARTER.md)
+and [Market Movers usage](docs/MARKET-MOVERS.md). It uses an
 isolated `POE2 Direct Barter Fork` profile; upstream updates, remote feed switchover,
 feedback and sample uploads are disabled. No installer for this fork has been
-published. The upstream download links below do **not** contain this feature.
+published. The upstream download links below do **not** contain these features.
 Original POE2 VibeTools attribution and GPL-3.0-or-later licensing are retained.
 
 ### Fork maintenance instructions
@@ -50,6 +51,16 @@ Windows, built with Electron. It reads public data only — no game memory hooks
 **[Download & screenshots →](https://poe2-vibetools.github.io/poe2-currency-overlay/)**
 
 ## What it does
+
+### Market Movers (fork)
+
+- Top-ten direct-trade improvements when paying Exalted, Chaos or Divine; select
+  any combination, with independent native-currency reference budgets.
+- Game-derived category/subsection selectors and gem-level bands filter one
+  combined ranking per payment currency, before the top-ten limit.
+- Compares the recent three-hour median with the preceding 24-hour median.
+  Latest-hour rates and payment-currency turnover stay separate. Historical
+  improvement does not establish current availability or resale profit.
 
 ### Currency (F6)
 
