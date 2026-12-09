@@ -2929,6 +2929,7 @@ async function initSettings() {
     config.league = sel.value;
     await window.api.setLeague(sel.value);
     if (window.DirectBarter) window.DirectBarter.leagueChanged();
+    if (window.MarketMovers) window.MarketMovers.leagueChanged();
     fullCatalog = null;
     catalog = {};
     refresh(true);
@@ -3022,8 +3023,8 @@ async function initSettings() {
     });
   };
   // a tab's own ✕ hides it too - keep the matching Settings switch in sync
-  const TAB_TOGGLE_ID = { barter: 'show-barter-tab', regex: 'show-regex-tab', grandex: 'show-grandex-tab', networth: 'show-networth-tab', desec: 'show-desecrate-tab' };
-  const TAB_TOGGLE_CFG = { barter: 'showBarterTab', regex: 'showRegexTab', grandex: 'showGrandExTab', networth: 'showNetWorthTab', desec: 'showDesecrateTab' };
+  const TAB_TOGGLE_ID = { movers: 'show-movers-tab', barter: 'show-barter-tab', regex: 'show-regex-tab', grandex: 'show-grandex-tab', networth: 'show-networth-tab', desec: 'show-desecrate-tab' };
+  const TAB_TOGGLE_CFG = { movers: 'showMoversTab', barter: 'showBarterTab', regex: 'showRegexTab', grandex: 'showGrandExTab', networth: 'showNetWorthTab', desec: 'showDesecrateTab' };
   window.setTabToggleChecked = (visKey, checked) => {
     const t = $(TAB_TOGGLE_ID[visKey]);
     if (t) t.checked = !!checked;
@@ -3060,6 +3061,7 @@ async function initSettings() {
   wireTabToggle('show-networth-tab', 'showNetWorthTab', 'networth');
   wireTabToggle('show-desecrate-tab', 'showDesecrateTab', 'desec');
   wireTabToggle('show-barter-tab', 'showBarterTab', 'barter');
+  wireTabToggle('show-movers-tab', 'showMoversTab', 'movers');
 
   // Live-rate sliders (Tab-visible + Background). 4 stops: quiet/low/medium/high.
   const RATE_KEYS = ['quiet', 'low', 'medium', 'high'];
@@ -3621,6 +3623,7 @@ async function main() {
     logAction('refresh (manual)');
     refresh(true);
     if (window.DirectBarter) window.DirectBarter.refresh();
+    if (window.MarketMovers) window.MarketMovers.refresh();
   });
   $('btn-hide').addEventListener('click', () => window.api.hide());
   // the nav rail is a SWITCHER, not a scroll-jump: it shows one section card at a
@@ -3632,6 +3635,7 @@ async function main() {
   };
   // let the Net Worth tab jump straight into its settings section
   window.openNetWorthSettings = () => {
+    if (window.MarketMovers) window.MarketMovers.deactivate();
     $('settings').classList.remove('hidden');
     const sc = document.querySelector('#settings .set-scroll'); if (sc) sc.scrollTop = 0;
     setSettingsSection('networth');
@@ -3640,6 +3644,7 @@ async function main() {
     const opening = $('settings').classList.contains('hidden');
     $('settings').classList.toggle('hidden');
     if (opening) {
+      if (window.MarketMovers) window.MarketMovers.deactivate();
       renderOverridesGrid(); // refresh the grid's live market placeholders
       const sc = document.querySelector('#settings .set-scroll');
       if (sc) sc.scrollTop = 0;
@@ -3820,6 +3825,7 @@ async function main() {
     banner.classList.remove('hidden');
     if (window.logAction) window.logAction('league banner: ' + s.from + ' -> ' + s.to);
     $('btn-league-pick').onclick = () => {
+      if (window.MarketMovers) window.MarketMovers.deactivate();
       banner.classList.add('hidden');
       $('settings').classList.remove('hidden');
       const sc = document.querySelector('#settings .set-scroll'); if (sc) sc.scrollTop = 0;

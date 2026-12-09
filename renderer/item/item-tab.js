@@ -2780,6 +2780,7 @@
   const TAB_META = [
     { key: 'currency', id: 'tab-currency', closeable: false },
     { key: 'barter', id: 'tab-barter', closeable: true },
+    { key: 'movers', id: 'tab-movers', closeable: true },
     { key: 'items', id: 'tab-items', closeable: false },
     { key: 'desec', id: 'tab-desecrate', closeable: true },
     { key: 'networth', id: 'tab-networth', closeable: true },
@@ -2787,7 +2788,7 @@
     { key: 'grandex', id: 'tab-grandex', closeable: true },
   ];
   const metaOf = (key) => TAB_META.find((t) => t.key === key);
-  const tabVis = { barter: true, desec: true, regex: true, grandex: true, networth: true };
+  const tabVis = { barter: true, movers: true, desec: true, regex: true, grandex: true, networth: true };
   let tabOrder = TAB_META.map((t) => t.key);
 
   function activeKey() {
@@ -2911,6 +2912,9 @@
     $('tab-currency').classList.toggle('active', which === 'currency');
     $('tab-barter').classList.toggle('active', which === 'barter');
     $('barter-root').classList.toggle('hidden', which !== 'barter');
+    $('tab-movers').classList.toggle('active', which === 'movers');
+    $('movers-root').classList.toggle('hidden', which !== 'movers');
+    if (which !== 'movers' && window.MarketMovers) window.MarketMovers.deactivate();
     $('tab-desecrate').classList.toggle('active', which === 'desec');
     const nwTab = $('tab-networth'); if (nwTab) nwTab.classList.toggle('active', which === 'networth');
     const rxTab = $('tab-regex'); if (rxTab) rxTab.classList.toggle('active', which === 'regex');
@@ -2935,12 +2939,14 @@
     if (which === 'regex' && window.RegexTab) window.RegexTab.render();
     if (which === 'grandex' && window.GrandEx) window.GrandEx.render();
     if (which === 'barter' && window.DirectBarter) window.DirectBarter.render();
+    if (which === 'movers' && window.MarketMovers) window.MarketMovers.render();
   }
 
   // ---------- wiring ----------
   window.addEventListener('DOMContentLoaded', async () => {
     $('tab-currency').addEventListener('click', () => setTab('currency'));
     $('tab-barter').addEventListener('click', () => setTab('barter'));
+    $('tab-movers').addEventListener('click', () => setTab('movers'));
     $('tab-items').addEventListener('click', () => setTab('items'));
     $('tab-desecrate').addEventListener('click', () => setTab('desec'));
     { const t = $('tab-networth'); if (t) t.addEventListener('click', () => setTab('networth')); }
@@ -2953,13 +2959,15 @@
       state.itemHotkey = c.itemHotkey;
       tabVis.desec = c.showDesecrateTab !== false;
       tabVis.barter = c.showBarterTab !== false;
+      tabVis.movers = c.showMoversTab !== false;
       tabVis.regex = c.showRegexTab !== false;
       tabVis.grandex = c.showGrandExTab !== false;
       tabVis.networth = c.showNetWorthTab !== false;
       tabOrder = normalizeOrder(c.tabOrder);
       applyTabOrder();
-      let last = ['currency', 'barter', 'items', 'desec', 'networth', 'regex', 'grandex'].includes(c.lastTab) ? c.lastTab : 'currency';
+      let last = ['currency', 'barter', 'movers', 'items', 'desec', 'networth', 'regex', 'grandex'].includes(c.lastTab) ? c.lastTab : 'currency';
       if (last === 'barter' && !tabVis.barter) last = 'currency';
+      if (last === 'movers' && !tabVis.movers) last = 'currency';
       // never reopen INTO a hidden tab
       if ((last === 'desec' && !tabVis.desec) || (last === 'regex' && !tabVis.regex) || (last === 'grandex' && !tabVis.grandex) || (last === 'networth' && !tabVis.networth)) last = 'currency';
       setTab(last);
