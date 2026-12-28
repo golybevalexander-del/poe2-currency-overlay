@@ -5,6 +5,7 @@ compatibility_date = "2026-07-01"
 # Secrets (set via `wrangler secret put`, never committed):
 #   GGG_CLIENT_ID     - confidential OAuth client id (once granted by GGG)
 #   GGG_CLIENT_SECRET - confidential OAuth client secret
+#   SAMPLE_ADMIN_KEY  - bearer credential for sample listing and control
 #
 # Without these secrets the worker serves the poe2scout fallback.
 
@@ -17,13 +18,12 @@ enabled = true
 binding = "STASH_SAMPLES"
 bucket_name = "poe2-screenshot-submissions"
 
-# Upload quota counters (per-IP + global, per day). Uploads FAIL CLOSED without this.
-# Create once, then paste the printed id below:
-#   npx wrangler kv namespace create SAMPLE_QUOTA
-# Kill switch - stops all uploads immediately, no redeploy:
-#   npx wrangler kv key put --namespace-id=<id> disabled 1
-# Reopen:
-#   npx wrangler kv key delete --namespace-id=<id> disabled
-[[kv_namespaces]]
-binding = "SAMPLE_QUOTA"
-id = "1871e322b1d0434abd4653b79acc53a7"
+# One global coordinator serializes quotas, R2 writes, and administrative closure.
+# New objects start CLOSED. See README for the required cutover/reopen procedure.
+[[durable_objects.bindings]]
+name = "SAMPLE_COORDINATOR"
+class_name = "SampleCoordinator"
+
+[[migrations]]
+tag = "sample-coordinator-v1"
+new_sqlite_classes = ["SampleCoordinator"]

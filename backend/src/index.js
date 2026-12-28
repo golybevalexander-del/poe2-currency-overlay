@@ -16,6 +16,9 @@
  * receive or need it.
  */
 
+import { forwardSampleRequest } from './samples.js';
+export { SampleCoordinator } from './samples.js';
+
 const CACHE_TTL = 600; // seconds - one upstream fetch per league per 10 minutes
 const UA = 'OAuth poe2-currency-overlay/1.0 (https://github.com/POE2-VibeTools/poe2-currency-overlay)';
 
@@ -42,8 +45,16 @@ export default {
         } });
       }
       if (request.method !== 'POST') return json({ error: 'POST only' }, 405);
-      try { return await stashSample(request, env); }
-      catch (e) { return noCacheJson({ error: String(e) }, 500); }
+      return forwardSampleRequest(request, env);
+    }
+
+    if (url.pathname === '/v1/stash-sample/control') {
+      if (request.method !== 'POST') return noCacheJson({ error: 'POST only' }, 405);
+      const expected = env.SAMPLE_ADMIN_KEY;
+      if (!expected || request.headers.get('authorization') !== `Bearer ${expected}`) {
+        return noCacheJson({ error: 'unauthorized' }, 401);
+      }
+      return forwardSampleRequest(request, env, true);
     }
 
     // Admin-only listing. Without it the bucket is WRITE-ONLY: keys are server-generated
@@ -80,7 +91,20 @@ export default {
 
     // Serve from edge cache first.
     const cache = caches.default;
-    const cacheKey = new Request(url.toString(), request);
+    let league;
+    const cacheUrl = new URL(url);
+    if (url.pathname === '/v1/snapshot') {
+      league = url.searchParams.get('league');
+      if (!league || !league.trim() || league.length > 128 || /[\u0000-\u001f\u007f]/.test(league)
+          || url.searchParams.getAll('league').length !== 1) {
+        return json({ error: 'one valid league query param required' }, 400);
+      }
+      cacheUrl.search = '';
+      cacheUrl.searchParams.set('league', league);
+      cacheUrl.searchParams.set('source', hasGGG(env) ? 'ggg' : 'poe2scout');
+    }
+    const cacheKey = new Request(cacheUrl.toString(),
+      url.pathname === '/v1/snapshot' ? { method: 'GET' } : request);
     const hit = await cache.match(cacheKey);
     if (hit) return hit;
 
@@ -102,8 +126,6 @@ export default {
       } else if (url.pathname === '/v1/leagues') {
         resp = await leagues();
       } else if (url.pathname === '/v1/snapshot') {
-        const league = url.searchParams.get('league');
-        if (!league) return json({ error: 'league query param required' }, 400);
         resp = hasGGG(env) ? await gggSnapshot(env, league) : await scoutSnapshot(league);
       } else {
         return json({ error: 'not found' }, 404);
@@ -119,118 +141,6 @@ export default {
 
 function hasGGG(env) {
   return Boolean(env.GGG_CLIENT_ID && env.GGG_CLIENT_SECRET);
-}
-
-// A stash panel crop runs ~200-500KB, but a sample whose panel could NOT be located is
-// sent as the whole game window (that framing is the only thing that can explain the
-// miss) - 2-5MB at 1080p-4K. PNG stays lossless on purpose: JPEG artifacts would land on
-// the exact pixels the digit reader looks at, so a compressed corpus would lie to us.
-// 4K and ultrawide game frames land at 8-14MB, so the ceiling has to clear those: the
-// app decides the framing, the user cannot make the file smaller, and "too large" is an
-// error they have no way to act on.
-const SAMPLE_MAX_BYTES = 24 * 1024 * 1024;
-const PNG_MAGIC = [0x89, 0x50, 0x4e, 0x47];
-// One per readable tab layout: the app reads 12, so a submitter can send all of theirs
-// and no more. Only STORED images count against it - a rejected upload writes nothing,
-// so it costs nothing and must not burn someone's allowance. Rejects are still bounded,
-// just by the global counter rather than this one.
-const SAMPLE_PER_IP_PER_WEEK = 12;
-const SAMPLE_GLOBAL_PER_DAY = 200; // hard ceiling on what a bad day can cost
-
-// Quota counters, backed by KV: a rolling-week counter per address and a daily one
-// globally. FAILS CLOSED: no KV binding, or KV erroring, means no uploads. The whole
-// point is a spend ceiling, so "storage is unprotected" must never be the fallback.
-// KV is eventually consistent, so simultaneous requests can slip a couple past the
-// per-IP count - the global counter is what actually bounds the bill.
-// The per-submitter counter is keyed by a SALTED HASH of the IP, never the address
-// itself: this only ever needs "have I seen this one before", which a hash answers just
-// as well, and it keeps us from holding a week of raw visitor IPs to explain in the
-// privacy statement. Truncated to 8 bytes - collisions cost a stranger a slot, nothing worse.
-async function hashIp(ip) {
-  const buf = await crypto.subtle.digest('SHA-256', new TextEncoder().encode(`poe2-stash-sample:${ip}`));
-  return [...new Uint8Array(buf).slice(0, 8)].map((b) => b.toString(16).padStart(2, '0')).join('');
-}
-const quotaKeys = (ipHash) => ({
-  gKey: `total:${new Date().toISOString().slice(0, 10)}`,
-  // fixed 7-day bucket rather than calendar weeks - no timezone or ISO-week edge cases
-  iKey: `ip:${Math.floor(Date.now() / 604800000)}:${ipHash}`,
-});
-
-async function checkQuota(env, ip) {
-  const kv = env.SAMPLE_QUOTA;
-  if (!kv) return { ok: false, status: 503, error: 'submissions unavailable' };
-  try {
-    if (await kv.get('disabled')) return { ok: false, status: 503, error: 'submissions closed' };
-    const { gKey, iKey } = quotaKeys(await hashIp(ip));
-    const [gRaw, iRaw] = await Promise.all([kv.get(gKey), kv.get(iKey)]);
-    if ((Number(gRaw) || 0) >= SAMPLE_GLOBAL_PER_DAY) {
-      return { ok: false, status: 429, error: 'daily limit reached, try tomorrow' };
-    }
-    if ((Number(iRaw) || 0) >= SAMPLE_PER_IP_PER_WEEK) {
-      return { ok: false, status: 429, error: `that is all ${SAMPLE_PER_IP_PER_WEEK} for this week - thank you` };
-    }
-    return { ok: true };
-  } catch {
-    return { ok: false, status: 503, error: 'submissions unavailable' };
-  }
-}
-
-// Counted only AFTER an image is stored, so the allowance means 12 stored tabs exactly.
-async function bumpQuota(env, ip) {
-  const kv = env.SAMPLE_QUOTA;
-  if (!kv) return;
-  try {
-    const { gKey, iKey } = quotaKeys(await hashIp(ip));
-    const [gRaw, iRaw] = await Promise.all([kv.get(gKey), kv.get(iKey)]);
-    await Promise.all([
-      kv.put(gKey, String((Number(gRaw) || 0) + 1), { expirationTtl: 172800 }),   // 48h
-      kv.put(iKey, String((Number(iRaw) || 0) + 1), { expirationTtl: 1209600 }),  // 14d
-    ]);
-  } catch { /* the image is already stored; a lost count is not worth failing the upload */ }
-}
-
-// Store ONE submitted stash panel capture plus its diagnostics.
-// Deliberately narrow: PNG only, size-capped, keys are server-generated so a submitter
-// can never overwrite someone else's sample, and there is no read or list route - the
-// corpus is pulled with wrangler, not served. Abuse control beyond the size cap is a
-// Cloudflare rate-limiting rule on this path, NOT anything in this code.
-async function stashSample(request, env) {
-  if (!env.STASH_SAMPLES) return noCacheJson({ error: 'sample storage not configured' }, 503);
-  if (Number(request.headers.get('content-length') || 0) > SAMPLE_MAX_BYTES) {
-    return noCacheJson({ error: 'too large' }, 413);
-  }
-  // quota BEFORE reading the body, so a spammer can't make us buffer megabytes per request
-  const ip = request.headers.get('cf-connecting-ip') || 'unknown';
-  const q = await checkQuota(env, ip);
-  if (!q.ok) return noCacheJson({ error: q.error }, q.status);
-
-  let form;
-  try { form = await request.formData(); }
-  catch { return noCacheJson({ error: 'expected multipart/form-data' }, 400); }
-
-  const file = form.get('image');
-  if (!file || typeof file === 'string') return noCacheJson({ error: 'image field required' }, 400);
-  const buf = new Uint8Array(await file.arrayBuffer());
-  if (!buf.byteLength) return noCacheJson({ error: 'empty image' }, 400);
-  if (buf.byteLength > SAMPLE_MAX_BYTES) return noCacheJson({ error: 'too large' }, 413);
-  if (!PNG_MAGIC.every((b, i) => buf[i] === b)) return noCacheJson({ error: 'png only' }, 415);
-
-  // Two corpora share this route and this bucket, kept apart by a prefix: stash panel
-  // captures for the Net Worth reader, and price-field crops for the reprice reader. An
-  // allowlist rather than free text, because the value becomes part of an object key.
-  const kindRaw = String(form.get('kind') || 'stash');
-  const kind = ['stash', 'reprice'].includes(kindRaw) ? kindRaw : 'stash';
-  const id = crypto.randomUUID();
-  const key = `${kind}/${new Date().toISOString().slice(0, 10)}/${id}`;
-  await env.STASH_SAMPLES.put(`${key}.png`, buf, { httpMetadata: { contentType: 'image/png' } });
-  // diagnostics ride alongside as a sibling object rather than R2 custom metadata,
-  // which is size-limited and awkward to read back in bulk
-  const meta = String(form.get('meta') || '').slice(0, 8192);
-  if (meta) {
-    await env.STASH_SAMPLES.put(`${key}.json`, meta, { httpMetadata: { contentType: 'application/json' } });
-  }
-  await bumpQuota(env, ip);
-  return noCacheJson({ ok: true, id });
 }
 
 function noCacheJson(obj, status = 200) {
