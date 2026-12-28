@@ -1,6 +1,10 @@
 const { app, BrowserWindow, globalShortcut, ipcMain, Tray, Menu, nativeImage, shell, Notification, protocol, desktopCapturer, screen, session } = require('electron');
 const path = require('path');
 const fs = require('fs');
+const { pathToFileURL } = require('node:url');
+const { isAppFrame, protectNavigation, appHandler } = require('./app/trust');
+const { createPreviewFiles } = require('./app/preview-files');
+const APP_DOCUMENT_URL = pathToFileURL(path.join(__dirname, 'renderer', 'index.html')).href;
 const FORK_BUILD = true;
 const focusNative = require('./focus-native'); // lazy inside - koffi binds on first use
 const linuxFocus = require('./linux-focus'); // the Linux half: xdotool when present, else "can't tell"
@@ -55,6 +59,9 @@ const CONFIG_FILE = () => path.join(app.getPath('userData'), 'overlay-config.jso
 
 // Item price-check: rate-limited PoE2 trade2 API client (main process).
 const trade2 = require('./trade2');
+const { leagueList } = require('./leagues');
+const { GearStore } = require('./gear/store');
+const gearStore = new GearStore(app.getPath('userData'));
 // Currency pairs: GGG's public Currency Exchange CDN (executed trades, hourly).
 const cxFeed = require('./cx-feed');
 let cxState = { ok: false, at: 0, pairs: 0 };
@@ -289,10 +296,11 @@ const DEFAULT_CONFIG = {
   lastTab: 'currency',   // tab to reopen on (remembered across restarts)
   // user's tab-bar order (drag to reorder). Unknown/missing keys fall back to
   // the built-in order, so adding a tab in a future version can't break it.
-  tabOrder: ['currency', 'barter', 'movers', 'items', 'desec', 'networth', 'regex', 'grandex'],
+  tabOrder: ['currency', 'barter', 'movers', 'items', 'gear', 'desec', 'networth', 'regex', 'grandex'],
   showBarterTab: true,
   barterMode: 'sell',
   showMoversTab: true,
+  showGearTab: true,
   moversSettings: null,
 
   // fresh installs start empty: the first-run tutorial builds the Exalted bucket
@@ -475,7 +483,12 @@ async function apiGet(pathname) {
 let leaguesCache = { at: 0, data: null };
 async function getLeagues() {
   if (leaguesCache.data && Date.now() - leaguesCache.at < 60 * 60 * 1000) return leaguesCache.data;
-  const data = await apiGet('/poe2/Leagues');
+  const [scout, trade] = await Promise.allSettled([apiGet('/poe2/Leagues'), trade2.leagues()]);
+  if (scout.status === 'rejected') console.warn('Scout league list unavailable:', scout.reason.message);
+  if (trade.status === 'rejected') console.warn('GGG league list unavailable:', trade.reason.message);
+  const data = leagueList(scout.status === 'fulfilled' ? scout.value : [],
+    trade.status === 'fulfilled' ? trade.value : []);
+  if (!data.length) throw new Error('League lists are unavailable from Scout and GGG');
   leaguesCache = { at: Date.now(), data };
   return data;
 }
@@ -749,6 +762,7 @@ function createWindow() {
     icon: path.join(__dirname, 'app.ico'),
     webPreferences: {
       preload: path.join(__dirname, 'preload.js'),
+      additionalArguments: [`--poe2-app-document=${encodeURIComponent(APP_DOCUMENT_URL)}`],
       contextIsolation: true,
       nodeIntegration: false,
       // keep the hidden window's renderer alive so showing it re-uses the last
@@ -756,6 +770,7 @@ function createWindow() {
       backgroundThrottling: false
     }
   });
+  protectNavigation(win.webContents, APP_DOCUMENT_URL);
   win.setAlwaysOnTop(true, 'screen-saver');
   // renderer warnings/errors land in a file so UI bugs are diagnosable after the fact
   win.webContents.on('console-message', (e, level, message, line, sourceId) => {
@@ -1261,9 +1276,18 @@ function createTray() {
 }
 
 // ---------- IPC ----------
-ipcMain.handle('get-config', () => config);
+const handleAppIpc = appHandler(ipcMain, () => win, APP_DOCUMENT_URL);
+handleAppIpc('get-config', () => config);
+handleAppIpc('get-gear-loadout', async () => {
+  try { return await gearStore.read(); }
+  catch (err) { console.error('Character Gear load failed:', err); throw err; }
+});
+handleAppIpc('save-gear-loadout', async (_e, loadout) => {
+  try { return await gearStore.save(loadout); }
+  catch (err) { console.error('Character Gear save failed:', err); throw err; }
+});
 
-ipcMain.handle('save-buckets', (_e, buckets) => {
+handleAppIpc('save-buckets', (_e, buckets) => {
   config.buckets = buckets;
   saveConfig();
   return true;
@@ -1288,7 +1312,7 @@ function resolvedUiLang() {
 }
 ipcMain.on('get-ui-lang', (e) => { e.returnValue = resolvedUiLang(); });
 
-ipcMain.handle('set-language', (_e, code) => {
+handleAppIpc('set-language', (_e, code) => {
   const ok = ['auto'].concat(allowedLangs());
   config.uiLang = ok.includes(String(code)) ? String(code) : 'auto';
   saveConfig();
@@ -1298,12 +1322,12 @@ ipcMain.handle('set-language', (_e, code) => {
   return config.uiLang;
 });
 
-ipcMain.handle('set-tutorial-done', () => {
+handleAppIpc('set-tutorial-done', () => {
   config.tutorialDone = true;
   saveConfig();
   return true;
 });
-ipcMain.handle('set-tutorial-dismissed', () => {
+handleAppIpc('set-tutorial-dismissed', () => {
   config.tutorialDismissed = true;
   saveConfig();
   return true;
@@ -1311,13 +1335,13 @@ ipcMain.handle('set-tutorial-dismissed', () => {
 
 // remember the version whose "what's new" popup the user just dismissed, so it
 // never fires again until the next update bumps app.getVersion() past this
-ipcMain.handle('set-seen-version', (_e, version) => {
+handleAppIpc('set-seen-version', (_e, version) => {
   config.lastSeenVersion = String(version || '');
   saveConfig();
   return true;
 });
 
-ipcMain.handle('set-overrides', (_e, overrides) => {
+handleAppIpc('set-overrides', (_e, overrides) => {
   const rates = {};
   if (overrides && overrides.rates) {
     for (const [k, v] of Object.entries(overrides.rates)) {
@@ -1337,20 +1361,20 @@ ipcMain.handle('set-overrides', (_e, overrides) => {
   return true;
 });
 
-ipcMain.handle('set-defaults', (_e, items, enabled) => {
+handleAppIpc('set-defaults', (_e, items, enabled) => {
   config.defaultItems = Array.isArray(items) ? items : [];
   config.autoAddDefaults = !!enabled;
   saveConfig();
   return true;
 });
 
-ipcMain.handle('set-league', (_e, league) => {
+handleAppIpc('set-league', (_e, league) => {
   config.league = league || 'auto';
   saveConfig();
   return true;
 });
 
-ipcMain.handle('set-hotkey', (_e, accelerator) => {
+handleAppIpc('set-hotkey', (_e, accelerator) => {
   const ok = registerHotkey(accelerator);
   if (ok) {
     config.hotkey = accelerator;
@@ -1360,7 +1384,7 @@ ipcMain.handle('set-hotkey', (_e, accelerator) => {
   return ok;
 });
 
-ipcMain.handle('set-item-hotkeys', (_e, { pin, temp }) => {
+handleAppIpc('set-item-hotkeys', (_e, { pin, temp }) => {
   const nextPin = pin || config.itemHotkey;
   const nextTemp = temp || config.itemHotkeyTemp;
   if (nextPin && nextTemp && nextPin === nextTemp) return false; // both binds must differ
@@ -1376,7 +1400,7 @@ ipcMain.handle('set-item-hotkeys', (_e, { pin, temp }) => {
   return true;
 });
 
-ipcMain.handle('fetch-prices', async (_e, force) => {
+handleAppIpc('fetch-prices', async (_e, force) => {
   try {
     if (force) await checkFeed(); // manual refresh re-evaluates the data source too
     return await fetchPrices(!!force);
@@ -1385,7 +1409,7 @@ ipcMain.handle('fetch-prices', async (_e, force) => {
   }
 });
 
-ipcMain.handle('get-feed-status', () => ({
+handleAppIpc('get-feed-status', () => ({
   live: !!liveFeed,
   base: liveFeed ? liveFeed.base : null,
   upstream: liveFeed ? liveFeed.upstream : 'poe2scout (public)',
@@ -1393,7 +1417,7 @@ ipcMain.handle('get-feed-status', () => ({
   cxPairs: cxState.pairs
 }));
 
-ipcMain.handle('fetch-catalog', async () => {
+handleAppIpc('fetch-catalog', async () => {
   try {
     return await fetchFullCatalog();
   } catch (err) {
@@ -1403,29 +1427,29 @@ ipcMain.handle('fetch-catalog', async () => {
 
 // CX catalog (apiId -> {text, icon, category}) so the item tab can recognise
 // CX-only currency/fragments by name and route them to the exchange-value view.
-ipcMain.handle('get-cx-catalog', () => CX_CATALOG);
+handleAppIpc('get-cx-catalog', () => CX_CATALOG);
 
 const { HourProvider } = require('./direct-barter/provider');
 const { BarterService } = require('./direct-barter/service');
 const { options: moversOptions } = require('./direct-barter/movers');
 const MoversModel = require('./renderer/market-movers-model');
 const directBarter = new BarterService(new HourProvider(path.join(app.getPath('userData'), 'direct-barter-hours')));
-ipcMain.handle('market-movers-options', () => ({
+handleAppIpc('market-movers-options', () => ({
   ...moversOptions, settings: MoversModel.settings(config.moversSettings, moversOptions.categories)
 }));
-ipcMain.handle('set-market-movers-settings', (_e, value) => {
+handleAppIpc('set-market-movers-settings', (_e, value) => {
   config.moversSettings = MoversModel.settings(value, moversOptions.categories);
   saveConfig();
   return config.moversSettings;
 });
-ipcMain.handle('market-movers', async () => {
+handleAppIpc('market-movers', async () => {
   try { return await directBarter.movers({ league: await resolveLeague() }); }
   catch (err) {
     console.error('Market Movers:', err);
     return { error: err.message };
   }
 });
-ipcMain.handle('direct-barter', async (_e, args = {}) => {
+handleAppIpc('direct-barter', async (_e, args = {}) => {
   try {
     const league = args.league || await resolveLeague();
     return await directBarter.query({ ...args, league });
@@ -1434,7 +1458,7 @@ ipcMain.handle('direct-barter', async (_e, args = {}) => {
     return { error: err.message };
   }
 });
-ipcMain.handle('set-barter-mode', (_e, mode) => {
+handleAppIpc('set-barter-mode', (_e, mode) => {
   if (!['sell', 'buy'].includes(mode)) throw new Error('Invalid Direct Barter mode');
   config.barterMode = mode;
   saveConfig();
@@ -1444,7 +1468,7 @@ ipcMain.handle('set-barter-mode', (_e, mode) => {
 // Exchange value (in Exalted) for a CX-market item poe2scout doesn't list.
 // Accepts an apiId directly or a display name to resolve. Returns null when the
 // item isn't a CX item or the feed can't price it.
-ipcMain.handle('cx-item-price', async (_e, { apiId, name, league } = {}) => {
+handleAppIpc('cx-item-price', async (_e, { apiId, name, league } = {}) => {
   try {
     const id = apiId || cxIdByName(name);
     if (!id) return null;
@@ -1459,7 +1483,7 @@ ipcMain.handle('cx-item-price', async (_e, { apiId, name, league } = {}) => {
   }
 });
 
-ipcMain.handle('list-leagues', async () => {
+handleAppIpc('list-leagues', async () => {
   try {
     const leagues = await getLeagues();
     return leagues
@@ -1470,42 +1494,42 @@ ipcMain.handle('list-leagues', async () => {
   }
 });
 
-ipcMain.handle('get-update-state', () => updateState);
+handleAppIpc('get-update-state', () => updateState);
 
-ipcMain.handle('get-app-version', () => app.getVersion());
+handleAppIpc('get-app-version', () => app.getVersion());
 // Running two builds at once - the packaged app and a dev checkout - looks like ONE app
 // twice, and which window is which is undiscoverable. The dev build says so: " DEV" in
 // the tray tooltip, the titlebar version, and the window title. The tag never touches
 // get-app-version itself, because that string is compared against lastSeenVersion in a
 // config file both builds SHARE - a suffixed version there would make the packaged app
 // re-show its patch notes.
-ipcMain.handle('is-dev-build', () => !app.isPackaged);
+handleAppIpc('is-dev-build', () => !app.isPackaged);
 
-ipcMain.handle('set-exclude-exalted-arb', (_e, on) => {
+handleAppIpc('set-exclude-exalted-arb', (_e, on) => {
   config.excludeExaltedArb = !!on;
   saveConfig();
   return config.excludeExaltedArb;
 });
 
-ipcMain.handle('set-currency-icons', (_e, on) => {
+handleAppIpc('set-currency-icons', (_e, on) => {
   config.currencyIcons = !!on;
   saveConfig();
   return config.currencyIcons;
 });
 
-ipcMain.handle('set-theme', (_e, name) => {
+handleAppIpc('set-theme', (_e, name) => {
   config.theme = name === 'industry' ? 'industry' : 'default';
   saveConfig();
   return config.theme;
 });
 
-ipcMain.handle('set-dyslexic-font', (_e, on) => {
+handleAppIpc('set-dyslexic-font', (_e, on) => {
   config.dyslexicFont = !!on;
   saveConfig();
   return config.dyslexicFont;
 });
 
-ipcMain.handle('set-currency-rates', (_e, rates) => {
+handleAppIpc('set-currency-rates', (_e, rates) => {
   const ok = (v, d) => (['quiet', 'low', 'medium', 'high'].includes(v) ? v : d);
   if (rates && rates.tab != null) config.currencyTabRate = ok(rates.tab, config.currencyTabRate || 'medium');
   if (rates && rates.bg != null) config.currencyBgRate = ok(rates.bg, config.currencyBgRate || 'quiet');
@@ -1514,14 +1538,14 @@ ipcMain.handle('set-currency-rates', (_e, rates) => {
   return { tab: config.currencyTabRate, bg: config.currencyBgRate };
 });
 
-ipcMain.handle('set-bg-opacity', (_e, v) => {
+handleAppIpc('set-bg-opacity', (_e, v) => {
   const o = Math.min(100, Math.max(10, Number(v) || 92));
   config.bgOpacity = o;
   saveConfig();
   return o;
 });
 
-ipcMain.handle('set-ui-scale', (_e, v) => {
+handleAppIpc('set-ui-scale', (_e, v) => {
   const scale = Math.min(200, Math.max(50, Number(v) || 100));
   config.uiScale = scale;
   saveConfig();
@@ -1529,7 +1553,7 @@ ipcMain.handle('set-ui-scale', (_e, v) => {
   return scale;
 });
 
-ipcMain.handle('get-live-rates', () => Object.fromEntries(liveRates));
+handleAppIpc('get-live-rates', () => Object.fromEntries(liveRates));
 
 // ---------- stash net-worth: capture a fixed-layout currency tab and value it ----------
 // Screen capture (crisp; window/DirectX grabs are soft) -> desat-max flat-white
@@ -1870,11 +1894,11 @@ function captureAndBroadcast() {
 }
 
 ipcMain.on('stash-capture-start', () => captureAndBroadcast());
-ipcMain.handle('set-stash-dup', (_e, on) => { config.stashDupTabs = !!on; saveConfig(); return true; });
-ipcMain.handle('set-stash-sort', (_e, on) => { config.stashSortLayout = !!on; saveConfig(); return true; });
-ipcMain.handle('set-stash-show-missing', (_e, on) => { config.stashShowMissing = !!on; saveConfig(); return true; });
-ipcMain.handle('set-stash-show-confidence', (_e, on) => { config.stashShowConfidence = !!on; saveConfig(); return true; });
-ipcMain.handle('set-stash-banner-hidden', (_e, on) => { config.stashBannerHidden = !!on; saveConfig(); return true; });
+handleAppIpc('set-stash-dup', (_e, on) => { config.stashDupTabs = !!on; saveConfig(); return true; });
+handleAppIpc('set-stash-sort', (_e, on) => { config.stashSortLayout = !!on; saveConfig(); return true; });
+handleAppIpc('set-stash-show-missing', (_e, on) => { config.stashShowMissing = !!on; saveConfig(); return true; });
+handleAppIpc('set-stash-show-confidence', (_e, on) => { config.stashShowConfidence = !!on; saveConfig(); return true; });
+handleAppIpc('set-stash-banner-hidden', (_e, on) => { config.stashBannerHidden = !!on; saveConfig(); return true; });
 // Grab one frame of a region and return it as a data URL, opening the capture stream if
 // it is not already up. Used by the calibration preview and the test read.
 async function repricePreview(rect) {
@@ -1893,7 +1917,7 @@ async function repricePreview(rect) {
 
 // Read the calibrated region right now and say what came back. This is the answer to
 // "is it working?" without opening a trade.
-ipcMain.handle('reprice-test-read', async () => {
+handleAppIpc('reprice-test-read', async () => {
   const region = config.repriceRegion;
   if (!region || !(region.w > 0)) return { error: 'not-calibrated' };
   const wasOn = reprice.isOn();
@@ -1923,7 +1947,7 @@ ipcMain.handle('reprice-test-read', async () => {
 
 // Only what the matcher can name. members[0] is the base tier, which is what a family
 // resolves to.
-ipcMain.handle('reprice-currencies', () => {
+handleAppIpc('reprice-currencies', () => {
   const bank = repriceIconBank();
   if (!bank) return [];
   return bank.icons
@@ -1934,7 +1958,7 @@ ipcMain.handle('reprice-currencies', () => {
 // Same countdown-then-look flow as the number test, for the icon box. Reports the runners
 // up as well as the winner: a family that wins by a hair is a calibration problem, and
 // only the margin makes that visible.
-ipcMain.handle('reprice-test-icon', async () => {
+handleAppIpc('reprice-test-icon', async () => {
   if (!config.repriceIconRegion || !(config.repriceIconRegion.w > 0)) return { error: 'no-region' };
   if (!repriceIconBank()) return { error: 'no-icons' };
   const m = await repriceIdentifyIcon(config.repriceIconRegion).catch(() => null);
@@ -2000,13 +2024,13 @@ function repriceSampleList() {
   }));
 }
 
-ipcMain.handle('reprice-samples', () => repriceSampleList());
-ipcMain.handle('reprice-samples-clear', () => { repriceSamples = []; return { ok: true }; });
+handleAppIpc('reprice-samples', () => repriceSampleList());
+handleAppIpc('reprice-samples-clear', () => { repriceSamples = []; return { ok: true }; });
 
 // truths[i] is what the user says the price actually was. A crop without one is dropped:
 // an unlabelled template cannot be baked, and guessing the label would poison the corpus
 // far worse than having no sample at all.
-ipcMain.handle('reprice-samples-send', async (_e, payload) => {
+handleAppIpc('reprice-samples-send', async (_e, payload) => {
   if (FORK_BUILD) return { ok: false, error: 'Upstream sample submissions are disabled in the Direct Barter fork.' };
   const truths = (payload && payload.truths) || {};
   const note = String((payload && payload.note) || '').slice(0, 300);
@@ -2057,7 +2081,7 @@ ipcMain.handle('reprice-samples-send', async (_e, payload) => {
 const REPRICE_SHOT_SLOTS = ['12345', '6789', '0'];
 let repriceShots = {};   // slot -> { png:Buffer, meta:Object }
 
-ipcMain.handle('reprice-shot-capture', async (_e, slot) => {
+handleAppIpc('reprice-shot-capture', async (_e, slot) => {
   slot = String(slot);
   if (!REPRICE_SHOT_SLOTS.includes(slot)) return { ok: false, error: 'bad-slot' };
   const wasVisible = win && win.isVisible() && win.getOpacity() > 0;
@@ -2130,13 +2154,13 @@ ipcMain.handle('reprice-shot-capture', async (_e, slot) => {
   }
 });
 
-ipcMain.handle('reprice-shot-drop', (_e, slot) => {
+handleAppIpc('reprice-shot-drop', (_e, slot) => {
   delete repriceShots[String(slot)];
   return { ok: true };
 });
 
 // full-size look at what would be uploaded, same viewer rules as the stash samples
-ipcMain.handle('reprice-shot-preview', (_e, slot) => {
+handleAppIpc('reprice-shot-preview', (_e, slot) => {
   const s = repriceShots[String(slot)];
   if (!s) return { ok: false, error: 'no such shot' };
   return openPngViewer(s.png, 'reprice-' + slot + '.png');
@@ -2144,7 +2168,7 @@ ipcMain.handle('reprice-shot-preview', (_e, slot) => {
 
 // Sends the slots the user confirmed. All three or nothing: a set with a digit missing
 // cannot be baked, so a partial upload would only look like a contribution.
-ipcMain.handle('reprice-shot-send', async (_e, payload) => {
+handleAppIpc('reprice-shot-send', async (_e, payload) => {
   if (FORK_BUILD) return { ok: false, error: 'Upstream sample submissions are disabled in the Direct Barter fork.' };
   const slots = Array.isArray(payload && payload.slots) ? payload.slots.map(String) : [];
   if (REPRICE_SHOT_SLOTS.some((s) => !slots.includes(s) || !repriceShots[s])) {
@@ -2546,7 +2570,7 @@ function registerSavedRepriceHotkey() {
   }
 }
 
-ipcMain.handle('set-reprice-hotkey', (_e, accelerator) => {
+handleAppIpc('set-reprice-hotkey', (_e, accelerator) => {
   if (!accelerator) return false;
   const prev = config.repriceHotkey;
   try { if (prev) globalShortcut.unregister(prev); } catch { }
@@ -2603,7 +2627,7 @@ function sanitiseBranches(input) {
   return R.normaliseBranches(out);
 }
 
-ipcMain.handle('set-reprice-config', (_e, cfg) => {
+handleAppIpc('set-reprice-config', (_e, cfg) => {
   if (!cfg || typeof cfg !== 'object') return false;
   config.repriceBranches = sanitiseBranches(cfg.branches);
   config.repriceRulesets = (Array.isArray(cfg.rulesets) ? cfg.rulesets : [])
@@ -2621,7 +2645,7 @@ ipcMain.handle('set-reprice-config', (_e, cfg) => {
 // Worth calibration, so it survives a resolution change.
 // ===== REPRICE-WIRING-END =======================================================
 
-ipcMain.handle('set-stash-hotkey', (_e, accelerator) => {
+handleAppIpc('set-stash-hotkey', (_e, accelerator) => {
   if (!accelerator) return false;
   const prev = config.stashHotkey;
   try { if (prev) globalShortcut.unregister(prev); } catch {}
@@ -2768,9 +2792,9 @@ async function captureStashSample() {
   }
 }
 
-ipcMain.handle('stash-sample-capture', async () => captureStashSample());
-ipcMain.handle('stash-sample-reset', async () => { sampleShots = []; return { ok: true }; });
-ipcMain.handle('stash-sample-drop', async (_e, i) => {
+handleAppIpc('stash-sample-capture', async () => captureStashSample());
+handleAppIpc('stash-sample-reset', async () => { sampleShots = []; return { ok: true }; });
+handleAppIpc('stash-sample-drop', async (_e, i) => {
   if (i >= 0 && i < sampleShots.length) sampleShots.splice(i, 1);
   return { ok: true, count: sampleShots.length };
 });
@@ -2779,16 +2803,14 @@ ipcMain.handle('stash-sample-drop', async (_e, i) => {
 // native size instead, on top of the overlay, and Chromium's own image view handles
 // fit-to-window and click-to-zoom.
 const samplePreviewWins = new Map();
-ipcMain.handle('stash-sample-preview', async (_e, i) => {
+handleAppIpc('stash-sample-preview', async (_e, i) => {
   const s = sampleShots[i];
   if (!s) return { ok: false, error: 'no such shot' };
+  let preview;
   try {
     const png = s.scope === 'panel' && s.panelPng ? s.panelPng : s.fullPng;
     // the filename IS the window title in Chromium's image view, so it names itself
-    const dir = path.join(app.getPath('temp'), 'poe2-overlay-preview', String(i));
-    fs.mkdirSync(dir, { recursive: true });
-    const file = path.join(dir, s.scope === 'panel' ? 'stash-panel.png' : 'game-window.png');
-    fs.writeFileSync(file, png);
+    preview = createPreviewFiles(app.getPath('temp'), png, s.scope === 'panel');
 
     const old = samplePreviewWins.get(i);
     if (old && !old.isDestroyed()) old.destroy();
@@ -2807,14 +2829,7 @@ ipcMain.handle('stash-sample-preview', async (_e, i) => {
     // Loading the PNG directly gets Chromium's image viewer, which adds its own
     // click-to-zoom on top of a window that IS the full-size view - a second zoom nobody
     // asked for. A one-element page instead: fitted, no cursor affordance, no toggle.
-    const title = s.scope === 'panel' ? 'stash-panel.png' : 'game-window.png';
-    const viewer = path.join(dir, 'view.html');
-    fs.writeFileSync(viewer, '<!doctype html><meta charset="utf-8"><title>' + title + '</title>'
-      + '<style>html,body{margin:0;height:100%;background:#101010;overflow:hidden}'
-      + 'img{width:100%;height:100%;object-fit:contain;-webkit-user-select:none;user-select:none;'
-      + '-webkit-user-drag:none;pointer-events:none}</style>'
-      + '<img src="' + path.basename(file).replace(/"/g, '%22') + '" alt="">');
-    pw.loadURL(require('url').pathToFileURL(viewer).href);
+    pw.loadURL(pathToFileURL(preview.viewer).href);
     pw.once('ready-to-show', () => { pw.show(); pw.focus(); });
 
     // THE RULE: once open, any loss of focus closes it. Bound at creation - no arming
@@ -2833,11 +2848,16 @@ ipcMain.handle('stash-sample-preview', async (_e, i) => {
     });
     pw.on('closed', () => {
       samplePreviewWins.delete(i);
-      try { fs.rmSync(dir, { recursive: true, force: true }); } catch { /* temp dir */ }
+      try { preview.cleanup(); }
+      catch (err) { console.error('Screenshot preview cleanup failed:', err.message); }
     });
     samplePreviewWins.set(i, pw);
     return { ok: true };
   } catch (e) {
+    if (preview) {
+      try { preview.cleanup(); }
+      catch (err) { console.error('Screenshot preview cleanup failed:', err.message); }
+    }
     return { ok: false, error: String((e && e.message) || e) };
   }
 });
@@ -2846,7 +2866,7 @@ ipcMain.handle('stash-sample-preview', async (_e, i) => {
 // The person looking at the preview can, so they get to switch a shot to the whole
 // window (or back) before sending. Only 'panel' -> 'window' is always available; the
 // reverse needs a crop to exist.
-ipcMain.handle('stash-sample-scope', async (_e, i, scope) => {
+handleAppIpc('stash-sample-scope', async (_e, i, scope) => {
   const s = sampleShots[i];
   if (!s) return { ok: false, error: 'no such shot' };
   if (scope === 'panel' && !s.panelPng) return { ok: false, error: 'no panel crop for this shot' };
@@ -2854,7 +2874,7 @@ ipcMain.handle('stash-sample-scope', async (_e, i, scope) => {
   return { ok: true, scope: s.scope };
 });
 // Sends only what the user previewed and confirmed. One request per image.
-ipcMain.handle('stash-sample-send', async (_e, payload) => {
+handleAppIpc('stash-sample-send', async (_e, payload) => {
   if (FORK_BUILD) return { ok: false, error: 'Upstream sample submissions are disabled in the Direct Barter fork.' };
   if (!sampleShots.length) return { ok: false, error: 'nothing to send' };
   const note = String((payload && payload.note) || '').slice(0, 500);
@@ -3049,7 +3069,7 @@ ipcMain.on('stash-calibrate-confirm', async (_e, frame) => {
     send('stash-calibrated', Object.assign({ calScale }, res));
   } catch (err) { console.error('calibrate-confirm failed:', err.message); }
 });
-ipcMain.handle('clear-stash-calibration', () => { config.stashCalibration = null; saveConfig(); return true; });
+handleAppIpc('clear-stash-calibration', () => { config.stashCalibration = null; saveConfig(); return true; });
 
 // Global capture hotkey: view a currency tab in game, press it; the app detects the
 // tab, values it, and updates its row in the Net Worth tally. Works whether or not
@@ -3144,8 +3164,8 @@ function registerCommandHotkeys() {
   }
 }
 
-ipcMain.handle('get-safe-commands', () => ({ commands: SAFE_COMMANDS.slice(), denied: DENY_COMMANDS.slice() }));
-ipcMain.handle('set-command-hotkeys', (_e, rows) => {
+handleAppIpc('get-safe-commands', () => ({ commands: SAFE_COMMANDS.slice(), denied: DENY_COMMANDS.slice() }));
+handleAppIpc('set-command-hotkeys', (_e, rows) => {
   // the fences are enforced HERE, not in the renderer - rows failing them
   // are dropped, empty accelerators kept (row bound later)
   const clean = (Array.isArray(rows) ? rows : [])
@@ -3161,45 +3181,46 @@ ipcMain.handle('set-command-hotkeys', (_e, rows) => {
 });
 
 // ---------- item price-check (trade2) ----------
-ipcMain.handle('read-clipboard', () => {
+handleAppIpc('read-clipboard', () => {
   try { return require('electron').clipboard.readText(); } catch { return ''; }
 });
-ipcMain.handle('write-clipboard', (_e, text) => {
+handleAppIpc('write-clipboard', (_e, text) => {
   try { require('electron').clipboard.writeText(String(text || '')); return true; } catch { return false; }
 });
-ipcMain.handle('set-item-history', (_e, history) => {
+handleAppIpc('set-item-history', (_e, history) => {
   config.itemHistory = Array.isArray(history) ? history.slice(0, 100) : [];
   saveConfig();
   return true;
 });
-ipcMain.handle('set-desec-history', (_e, history) => {
+handleAppIpc('set-desec-history', (_e, history) => {
   config.desecHistory = Array.isArray(history) ? history.slice(0, 100) : [];
   saveConfig();
   return true;
 });
-ipcMain.handle('set-regex-buckets', (_e, buckets) => {
+handleAppIpc('set-regex-buckets', (_e, buckets) => {
   config.regexBuckets = Array.isArray(buckets) ? buckets : [];
   saveConfig();
   return true;
 });
-ipcMain.handle('set-grandex-history', (_e, history) => {
+handleAppIpc('set-grandex-history', (_e, history) => {
   config.grandexHistory = Array.isArray(history) ? history.slice(0, 200) : [];
   saveConfig();
   return true;
 });
-ipcMain.handle('set-tab-order', (_e, order) => {
+handleAppIpc('set-tab-order', (_e, order) => {
   config.tabOrder = Array.isArray(order) ? order.filter((k) => typeof k === 'string') : [];
   saveConfig();
   return true;
 });
 // Optional-tab visibility toggles (App Settings, and the tab's own ✕)
-ipcMain.handle('set-tab-shown', (_e, which, shown) => {
+handleAppIpc('set-tab-shown', (_e, which, shown) => {
   if (which === 'regex') config.showRegexTab = !!shown;
   else if (which === 'grandex') config.showGrandExTab = !!shown;
   else if (which === 'networth') config.showNetWorthTab = !!shown;
   else if (which === 'desec') config.showDesecrateTab = !!shown;
   else if (which === 'barter') config.showBarterTab = !!shown;
   else if (which === 'movers') config.showMoversTab = !!shown;
+  else if (which === 'gear') config.showGearTab = !!shown;
   else return false;
   saveConfig();
   return true;
@@ -3218,6 +3239,7 @@ function ensurePeekWin() {
     },
   });
   peekWin.setAlwaysOnTop(true, 'screen-saver');
+  protectNavigation(peekWin.webContents, pathToFileURL(path.join(__dirname, 'renderer', 'item', 'peek.html')).href);
   peekWin.setIgnoreMouseEvents(true); // hover stays with the results list
   peekWin.loadFile(path.join(__dirname, 'renderer', 'item', 'peek.html'));
   return peekWin;
@@ -3279,7 +3301,7 @@ ipcMain.on('item-peek-hide', () => {
   try { if (peekWin && !peekWin.isDestroyed()) peekWin.hide(); } catch {}
 });
 
-ipcMain.handle('set-item-search-opts', (_e, o) => {
+handleAppIpc('set-item-search-opts', (_e, o) => {
   if (o && typeof o === 'object') {
     if ('q20' in o) config.itemQ20 = !!o.q20;
     if ('fillRunes' in o) config.itemFillRunes = !!o.fillRunes;
@@ -3293,12 +3315,12 @@ ipcMain.handle('set-item-search-opts', (_e, o) => {
   }
   return true;
 });
-ipcMain.handle('set-garbage-pool', (_e, ids) => {
+handleAppIpc('set-garbage-pool', (_e, ids) => {
   config.garbagePool = Array.isArray(ids) ? ids.filter((s) => typeof s === 'string').slice(0, 200) : [];
   saveConfig();
   return true;
 });
-ipcMain.handle('set-item-ranges', (_e, ranges) => {
+handleAppIpc('set-item-ranges', (_e, ranges) => {
   if (ranges && typeof ranges === 'object') {
     config.itemRanges = ranges;
     saveConfig();
@@ -3309,13 +3331,13 @@ let tradeLeaguesCache = { ts: 0, list: [] };
 // Localized league display names, cached per run - leagues change twice a year and the
 // data endpoint shares the tiny trade-data budget. Language switches invalidate it.
 let leagueNamesCache = null;
-ipcMain.handle('league-names', async () => {
+handleAppIpc('league-names', async () => {
   if (leagueNamesCache) return leagueNamesCache;
   try { leagueNamesCache = await trade2.leagueNames(); } catch { leagueNamesCache = {}; }
   return leagueNamesCache;
 });
 
-ipcMain.handle('trade2-leagues', async () => {
+handleAppIpc('trade2-leagues', async () => {
   if (Date.now() - tradeLeaguesCache.ts < 15 * 60 * 1000 && tradeLeaguesCache.list.length) {
     return tradeLeaguesCache.list;
   }
@@ -3327,13 +3349,13 @@ ipcMain.handle('trade2-leagues', async () => {
     return tradeLeaguesCache.list;
   }
 });
-ipcMain.handle('trade2-auth-check', async (_e, { league, force }) => {
+handleAppIpc('trade2-auth-check', async (_e, { league, force }) => {
   try { return await trade2.authCheck(league, !!force); } catch { return false; }
 });
 // Open GGG's real login page with a minimal browser bar (back / forward / home) so
 // a wrong click - Steam login, forgot-password - never strands the user. Cookies
 // land in the shared persistent session; we never see or handle credentials.
-ipcMain.handle('poe-login', () => new Promise((resolve) => {
+handleAppIpc('poe-login', () => new Promise((resolve) => {
   const { WebContentsView } = require('electron');
   const TOOLBAR_H = 40;
   const LOGIN_URL = 'https://www.pathofexile.com/login';
@@ -3400,15 +3422,15 @@ ipcMain.handle('poe-login', () => new Promise((resolve) => {
     resolve(true);
   });
 }));
-ipcMain.handle('trade2-search', async (_e, { league, query }) => {
+handleAppIpc('trade2-search', async (_e, { league, query }) => {
   try { return { ok: true, data: await trade2.search(league, query) }; }
   catch (err) { return { ok: false, error: String(err.message || err) }; }
 });
-ipcMain.handle('trade2-fetch', async (_e, { ids, queryId }) => {
+handleAppIpc('trade2-fetch', async (_e, { ids, queryId }) => {
   try { return { ok: true, data: await trade2.fetchListings(ids, queryId) }; }
   catch (err) { return { ok: false, error: String(err.message || err) }; }
 });
-ipcMain.handle('trade2-search-fetch', async (_e, { league, query, limit }) => {
+handleAppIpc('trade2-search-fetch', async (_e, { league, query, limit }) => {
   try { return { ok: true, data: await trade2.searchAndFetch(league, query, limit) }; }
   catch (err) { return { ok: false, error: String(err.message || err) }; }
 });
@@ -3421,7 +3443,7 @@ ipcMain.on('active-tab', (_e, which) => {
   const wasActive = currencyTabActive;
   currencyTabActive = which === 'currency';
   // remember the tab so the app reopens on it next launch
-  if (config && ['currency', 'items', 'desec', 'barter', 'movers'].includes(which) && config.lastTab !== which) {
+  if (config && ['currency', 'items', 'desec', 'barter', 'movers', 'gear'].includes(which) && config.lastTab !== which) {
     config.lastTab = which;
     saveConfig();
   }
@@ -3457,7 +3479,7 @@ ipcMain.on('install-update', () => {
 // in-app feedback -> Google Apps Script web app -> feedback Sheet. The /exec URL
 // is a public endpoint (no secret), so validation/limits live in the script.
 const FEEDBACK_ENDPOINT = 'https://script.google.com/macros/s/AKfycbzzeXIgPXcpZJG3BSnd-feEIQ-7G_-41IHnZHptENI3QvYeTi0zgFBQg_WG0GUXMru-/exec';
-ipcMain.handle('submit-feedback', async (_e, payload) => {
+handleAppIpc('submit-feedback', async (_e, payload) => {
   if (FORK_BUILD) return false; // Do not send fork feedback to upstream.
   try {
     if (!/^https:\/\/script\.google\.com\//.test(FEEDBACK_ENDPOINT)) return false;
@@ -3550,7 +3572,8 @@ if (!gotLock) {
 
   // ee2://root/data/<...> -> renderer/vendor/ee2/data/<...> (read-only, path-jailed)
   const EE2_DATA_ROOT = path.join(__dirname, 'renderer', 'vendor', 'ee2', 'data');
-  const EE2_MIME = { '.ndjson': 'application/x-ndjson', '.json': 'application/json', '.bin': 'application/octet-stream', '.js': 'text/javascript' };
+  const EE2_MIME = { '.ndjson': 'application/x-ndjson', '.json': 'application/json', '.bin': 'application/octet-stream', '.js': 'text/javascript',
+    '.webp': 'image/webp', '.svg': 'image/svg+xml' };
   function serveEe2Data(request) {
     try {
       const url = new URL(request.url);
@@ -3585,9 +3608,14 @@ if (!gotLock) {
     // selected directly, and nothing is ever prompted.
     try {
       if (process.platform === 'win32') {
-        session.defaultSession.setDisplayMediaRequestHandler(async (_request, callback) => {
+        session.defaultSession.setDisplayMediaRequestHandler(async (request, callback) => {
+          if (!request.videoRequested || !isAppFrame(request.frame, win?.webContents, APP_DOCUMENT_URL)) {
+            console.warn('Display capture denied for an untrusted frame.');
+            return callback({});
+          }
           try {
             const sources = await desktopCapturer.getSources({ types: ['screen'], thumbnailSize: { width: 1, height: 1 } });
+            if (!isAppFrame(request.frame, win?.webContents, APP_DOCUMENT_URL)) return callback({});
             // Pin to the PRIMARY display by id. getSources() promises no ordering, so
             // taking the first screen picked an arbitrary monitor that could differ from
             // one launch to the next. Calibration always measures the primary display, so
@@ -3604,11 +3632,20 @@ if (!gotLock) {
                 + ' (have ' + sources.map((s) => s.display_id).join(',') + ') - using ' + src.display_id);
             }
             callback({ video: src, audio: false });
-          } catch { callback({}); }
+          } catch (err) {
+            console.error('Display capture failed:', err.message);
+            callback({});
+          }
         }, { useSystemPicker: false });
       } else {
         session.defaultSession.setDisplayMediaRequestHandler(
-          (_request, callback) => callback({ useSystemPicker: true }),
+          (request, callback) => {
+            if (!isAppFrame(request.frame, win?.webContents, APP_DOCUMENT_URL)) {
+              console.warn('Display capture denied for an untrusted frame.');
+              return callback({});
+            }
+            callback({ useSystemPicker: true });
+          },
           { useSystemPicker: true }
         );
       }

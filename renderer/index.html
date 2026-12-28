@@ -3,7 +3,7 @@
 <head>
   <meta charset="UTF-8" />
   <meta http-equiv="Content-Security-Policy"
-        content="default-src 'self'; connect-src 'self' ee2:; img-src 'self' https://web.poecdn.com data:; style-src 'self'; font-src 'self'" />
+        content="default-src 'self'; connect-src 'self' ee2:; img-src 'self' ee2://root https://web.poecdn.com data:; style-src 'self'; font-src 'self'" />
   <title data-i18n="barter.fork_title">POE2 Direct Barter Fork</title>
   <link rel="stylesheet" href="tokens.css" />
   <link rel="stylesheet" href="styles.css" />
@@ -11,6 +11,7 @@
   <link rel="stylesheet" href="item/item.css" />
   <link rel="stylesheet" href="direct-barter.css" />
   <link rel="stylesheet" href="market-movers.css" />
+  <link rel="stylesheet" href="gear.css" />
 </head>
 <body>
   <div id="root">
@@ -48,10 +49,12 @@
         <div class="set-scroll">
           <section class="set-card sec-on" id="sec-general">
             <div class="set-card-lab" data-i18n="ui.settings.general.heading">General</div>
+            <p class="set-sub" data-i18n="fork.release.compatibility">PoE2 1.0.1 test build. English item names include the new release items; other parser languages follow the bundled EE2 snapshot. Unknown modifiers still need review.</p>
             <div class="set-grid2">
               <div class="set-field">
                 <label for="league-select" data-i18n="ui.settings.general.league_label" data-i18n-title="ui.settings.general.league_tooltip" title="Which league's prices to show. Auto follows the current temp league.">League</label>
                 <select id="league-select"><option value="auto" data-i18n="ui.settings.general.league_auto_option">Auto (current)</option></select>
+                <span class="set-sub" data-i18n="fork.release.league">Conquerors of Wraeclast is available through Auto or the league list. Saved league choices are kept.</span>
               </div>
               <div class="set-field">
                 <label data-i18n="ui.settings.general.overlay_hotkey_label" data-i18n-title="ui.settings.general.overlay_hotkey_tooltip" title="Global key that shows/hides this overlay. Click, then press a key or combo.">Overlay hotkey</label>
@@ -93,6 +96,7 @@
             <label class="switch set-excl" data-i18n-title="ui.settings.show_regex_tab_tooltip" title="Show the Regex tab in the tab bar. Off hides it entirely until you turn it back on here."><input type="checkbox" id="show-regex-tab" /><span class="sw-track"></span><span class="sw-lab" data-i18n="ui.settings.show_regex_tab_label">Show Regex tab</span></label>
             <label class="switch set-excl"><input type="checkbox" id="show-barter-tab" /><span class="sw-track"></span><span class="sw-lab" data-i18n="barter.show_tab">Show Direct Barter tab</span></label>
             <label class="switch set-excl"><input type="checkbox" id="show-movers-tab" /><span class="sw-track"></span><span class="sw-lab" data-i18n="movers.show_tab">Show Market Movers tab</span></label>
+            <label class="switch set-excl"><input type="checkbox" id="show-gear-tab" /><span class="sw-track"></span><span class="sw-lab" data-i18n="gear.show_tab">Show Character Gear tab</span></label>
             <label class="switch set-excl" data-i18n-title="ui.settings.show_grandex_tab_tooltip" title="Show the Grand Expedition tab in the tab bar. Off hides it entirely until you turn it back on here."><input type="checkbox" id="show-grandex-tab" /><span class="sw-track"></span><span class="sw-lab" data-i18n="ui.settings.show_grandex_tab_label">Show Grand Expedition tab</span></label>
             <label class="switch set-excl" data-i18n-title="ui.settings.show_networth_tab_tooltip" title="Show the Net Worth tab in the tab bar. Off hides it entirely until you turn it back on here. The capture hotkey still works either way."><input type="checkbox" id="show-networth-tab" /><span class="sw-track"></span><span class="sw-lab" data-i18n="ui.settings.show_networth_tab_label">Show Net Worth tab</span></label>
             <label class="switch set-excl" data-i18n-title="ui.settings.show_desecrate_tab_tooltip" title="Show the Desecrate tab in the tab bar. Off hides it - it still appears when you open an item's redesecrate? button, then hides again when you leave it."><input type="checkbox" id="show-desecrate-tab" /><span class="sw-track"></span><span class="sw-lab" data-i18n="ui.settings.show_desecrate_tab_label">Show Desecrate tab</span></label>
@@ -307,6 +311,7 @@
       <button id="tab-barter" class="tab" data-i18n="barter.tab" data-i18n-title="barter.disclaimer">Direct Barter</button>
       <button id="tab-movers" class="tab" data-i18n="movers.tab" data-i18n-title="movers.disclaimer">Market Movers</button>
       <button id="tab-items" class="tab" data-i18n="ui.tabs.pricecheck_label" data-i18n-title="ui.tabs.pricecheck_tooltip" title="Price-check items: hover one in game and press your price-check hotkey (default Ctrl+F)">Price Check</button>
+      <button id="tab-gear" class="tab" data-i18n="gear.tab">Character Gear</button>
       <button id="tab-desecrate" class="tab" data-i18n="ui.tabs.desecrate_label" data-i18n-title="ui.tabs.desecrate_tooltip" title="Is this item worth Omen of Light + bone rerolling? Load an item from Price Check, or paste one here with Ctrl+V.">Desecrate</button>
       <button id="tab-networth" class="tab" data-i18n="ui.tabs.networth_label" data-i18n-title="ui.tabs.networth_tooltip" title="Value your currency tabs: open a tab in game, click Capture, and it reads the counts and totals what they're worth.">Net Worth</button>
       <button id="tab-regex" class="tab" data-i18n="ui.tabs.regex_label" data-i18n-title="ui.tabs.regex_tooltip" title="Build stash-search regex for waystones and tablets, and keep your saved regexes one click from the clipboard.">Regex</button>
@@ -332,6 +337,7 @@
     <main id="grandex-root" class="hidden"></main>
     <main id="barter-root" class="hidden"></main>
     <main id="movers-root" class="hidden"></main>
+    <main id="gear-root" class="hidden"></main>
 
     <div id="support-bar">
       <span id="btn-bug" class="support-bug" role="button" tabindex="0" data-i18n-title="ui.support.bug_tooltip" title="Report a bug (attaches a short activity log)">
@@ -423,6 +429,7 @@
        settled before them. -->
   <script src="i18n/en.js"></script>
   <script src="i18n/barter-en.js"></script>
+  <script src="i18n/gear-en.js"></script>
   <script src="i18n/ru.js"></script>
   <script src="i18n/pt.js"></script>
   <script src="i18n/de.js"></script>
@@ -446,6 +453,8 @@
   <script src="tutorial-start-policy.js"></script>
   <script src="tutorial.js"></script>
   <script src="item-tab.bundle.js"></script>
+  <script src="gear-model.js"></script>
+  <script src="gear.js"></script>
   <script src="item/query.js"></script>
   <script src="item/classify.js"></script>
   <script src="item/item-ui.js"></script>

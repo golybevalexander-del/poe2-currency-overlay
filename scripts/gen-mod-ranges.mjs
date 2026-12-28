@@ -30,7 +30,7 @@ const SHIELDS = ["armour.shield", "armour.buckler"];
 const ONE_HAND = ["weapon.onesword", "weapon.oneaxe", "weapon.onemace", "weapon.claw", "weapon.dagger", "weapon.spear", "weapon.flail"];
 const TWO_HAND = ["weapon.twosword", "weapon.twoaxe", "weapon.twomace", "weapon.warstaff"];
 const CASTER = ["weapon.wand", "weapon.sceptre", "weapon.staff"];
-const RANGED = ["weapon.bow", "weapon.crossbow"];
+const RANGED = ["weapon.bow", "weapon.crossbow", "weapon.trap"];
 const TAG_CATS = {
   ring: ["accessory.ring"], amulet: ["accessory.amulet"], belt: ["accessory.belt"],
   boots: ["armour.boots"], gloves: ["armour.gloves"], helmet: ["armour.helmet"], body_armour: ["armour.chest"],
@@ -46,6 +46,7 @@ const TAG_CATS = {
   claw: ["weapon.claw"], dagger: ["weapon.dagger"], spear: ["weapon.spear"], flail: ["weapon.flail"],
   mace: ["weapon.onemace", "weapon.twomace"], axe: ["weapon.oneaxe", "weapon.twoaxe"], sword: ["weapon.onesword", "weapon.twosword"],
   talisman: ["weapon.talisman"], fishing_rod: ["weapon.rod"],
+  trap: ["weapon.trap"], trap_tool: ["weapon.trap"],
   weapon: [...ONE_HAND, ...TWO_HAND, ...CASTER, ...RANGED],
   one_hand_weapon: [...ONE_HAND, "weapon.wand", "weapon.sceptre"],
   two_hand_weapon: [...TWO_HAND, "weapon.staff", ...RANGED],
@@ -68,17 +69,19 @@ const statLines = fs.readFileSync(path.join(ROOT, "renderer", "vendor", "ee2", "
 const matcherToHash = new Map();
 for (const line of statLines) {
   if (!line.trim()) continue;
-  const stat = JSON.parse(line);
-  const ids = (stat.trade && stat.trade.ids) || {};
-  const hash = ["explicit", "implicit", "fractured", "desecrated", "crafted", "rune", "enchant"]
-    .map((k) => ids[k] && ids[k][0]).find(Boolean);
-  if (!hash) continue;
-  const h = hash.split(".").pop();
-  for (const m of stat.matchers || []) {
-    for (const key of [m.string, m.advanced]) {
-      if (key) {
-        const n = normTemplate(key);
-        if (!matcherToHash.has(n)) matcherToHash.set(n, h);
+  const record = JSON.parse(line);
+  for (const stat of record.stats || [record]) {
+    const ids = (stat.trade && stat.trade.ids) || {};
+    const hash = ["explicit", "implicit", "fractured", "desecrated", "crafted", "rune", "enchant"]
+      .map((k) => ids[k] && ids[k][0]).find(Boolean);
+    if (!hash) continue;
+    const h = hash.split(".").pop();
+    for (const m of stat.matchers || []) {
+      for (const key of [m.string, m.advanced]) {
+        if (key) {
+          const n = normTemplate(key);
+          if (!matcherToHash.has(n)) matcherToHash.set(n, h);
+        }
       }
     }
   }

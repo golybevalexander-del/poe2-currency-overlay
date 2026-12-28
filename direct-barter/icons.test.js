@@ -28,9 +28,15 @@ test('exchange support gem icons use the main-app GEM namespace, not broken lega
   }
   const databaseWithCollision = {
     ready: true,
-    itemByRef: (ns) => ns === 'ITEM' ? [{ tradeTag: 'other', icon: 'wrong' }] : [{ tradeTag: 'exact', icon: 'right' }]
+    itemByRef: (ns) => ns === 'ITEM'
+      ? [{ tradeTag: 'other', icon: 'https://web.poecdn.com/wrong.png' }]
+      : [{ tradeTag: 'exact', icon: 'https://web.poecdn.com/right.png' }]
   };
-  assert.equal(icon('Same name', 'exact', databaseWithCollision, 'fallback'), 'right');
+  assert.equal(icon('Same name', 'exact', databaseWithCollision, 'fallback'), 'https://web.poecdn.com/right.png');
+  assert.equal(icon('Missing art', null, { ready: true, itemByRef: () => [{ icon: '%NOT_FOUND%' }] }, ''), '');
+  const localArt = 'ee2://root/data/artwork/Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger06.webp';
+  assert.equal(icon('Engraved Knife', null, { ready: true, itemByRef: () => [{ icon: localArt }] }, ''), localArt);
+  assert.equal(icon('Outside data root', null, { ready: true, itemByRef: () => [{ icon: 'ee2://other/private.svg' }] }, ''), '');
   assert.equal(icon('Unknown', null, { ready: false }, 'fallback'), 'fallback');
 });
 test('capture matches exact exchange names and gem level without fuzzy identity guesses', () => {

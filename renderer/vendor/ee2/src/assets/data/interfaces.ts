@@ -55,11 +55,22 @@ export interface DropEntry {
   items: string[];
 }
 
+export interface StatGroup {
+  resolve:
+    | { strat: "select" | "filter" | "with-ref"; test: Array<string | null> }
+    | { strat: "only-type"; test: Array<Record<string, string> | null> }
+    | { strat: "trivial-merge" };
+  stats: Stat[];
+}
+
+export type StatOrGroup = Stat | StatGroup;
+
 export interface BaseType {
   name: string;
   refName: string;
   namespace: "DIVINATION_CARD" | "CAPTURED_BEAST" | "UNIQUE" | "ITEM" | "GEM";
   icon: string;
+  iconFallback?: boolean;
   w?: number;
   h?: number;
   tradeTag?: string;

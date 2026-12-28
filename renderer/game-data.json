@@ -1,0 +1,667 @@
+{
+  "gameVersion": "1.0.1",
+  "league": "Conquerors of Wraeclast",
+  "generated": "2026-12-28",
+  "ee2Ref": "a025aebee21c7cda8076186806df482bba791204",
+  "repoeRef": "cc38b76790fe8acd7443188a16d52139c8c7eba8",
+  "tradeSource": "https://www.pathofexile.com/api/trade2/data/items",
+  "supplementalLanguage": "en",
+  "added": [
+    {
+      "name": "Enriched Crimson Amulet",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Enriched Bloodstone Amulet",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Byrnabas",
+      "namespace": "UNIQUE",
+      "base": "Wide Belt"
+    },
+    {
+      "name": "Molten Tenet",
+      "namespace": "UNIQUE",
+      "base": "Plate Belt"
+    },
+    {
+      "name": "Eshtera's Path",
+      "namespace": "UNIQUE",
+      "base": "Ring"
+    },
+    {
+      "name": "Safrin's Resolve",
+      "namespace": "UNIQUE",
+      "base": "Ring"
+    },
+    {
+      "name": "Zaida's Longevity",
+      "namespace": "UNIQUE",
+      "base": "Ring"
+    },
+    {
+      "name": "Runemastered Reckoner Jacket",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Ascetic Garb",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Chieftain Cuirass",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Gladiator Armour",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Lamellar Mail",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Maji Platemail",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Frayed Shoes",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Featherweight Boots",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Reefsteel Greaves",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Monument Greaves",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Bold Sabatons",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Destroyer Mitts",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Shaded Mask",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Goliath Greathelm",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Closed Helm",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Lavish Crown",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runeforged Array Buckler",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Laminate Buckler",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runemastered Deified Crest Shield",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Abyssus",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Goliath Greathelm"
+    },
+    {
+      "name": "Aegis Aurora",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Deified Crest Shield"
+    },
+    {
+      "name": "Pledge of Absolution",
+      "namespace": "UNIQUE",
+      "base": "Burnished Gauntlets"
+    },
+    {
+      "name": "Pledge of Absolution",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Burnished Gauntlets"
+    },
+    {
+      "name": "Caged Mammoth",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Titan Mitts"
+    },
+    {
+      "name": "Daresso's Defiance",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Gladiator Armour"
+    },
+    {
+      "name": "Dreamer's Benediction",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Spiral Wraps"
+    },
+    {
+      "name": "Duskblight",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Bold Sabatons"
+    },
+    {
+      "name": "Fidelio",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Shaded Mask"
+    },
+    {
+      "name": "Horns of Brynden",
+      "namespace": "UNIQUE",
+      "base": "Rusted Greathelm"
+    },
+    {
+      "name": "Horns of Brynden",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Rusted Greathelm"
+    },
+    {
+      "name": "Reverie",
+      "namespace": "UNIQUE",
+      "base": "Shaman Mantle"
+    },
+    {
+      "name": "Reverie",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Shaman Mantle"
+    },
+    {
+      "name": "Kaom's Roots",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Monument Greaves"
+    },
+    {
+      "name": "The Biting Gale",
+      "namespace": "UNIQUE",
+      "base": "Full Plate"
+    },
+    {
+      "name": "The Biting Gale",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Full Plate"
+    },
+    {
+      "name": "Nightwalker",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Frayed Shoes"
+    },
+    {
+      "name": "Pragmatism",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Maji Platemail"
+    },
+    {
+      "name": "Seven-League Step",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Featherweight Boots"
+    },
+    {
+      "name": "Sorrowshroud",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Ascetic Garb"
+    },
+    {
+      "name": "Stalwart Ode",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Laminate Buckler"
+    },
+    {
+      "name": "The Celestial Brace",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Destroyer Mitts"
+    },
+    {
+      "name": "Vow of Naoma",
+      "namespace": "UNIQUE",
+      "base": "Wayfarer Jacket"
+    },
+    {
+      "name": "Vow of Naoma",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Wayfarer Jacket"
+    },
+    {
+      "name": "The Fallen Formation",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Lamellar Mail"
+    },
+    {
+      "name": "The Hallowed Monarch",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Lavish Crown"
+    },
+    {
+      "name": "The Honoured Dead",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Closed Helm"
+    },
+    {
+      "name": "The Road Warrior",
+      "namespace": "UNIQUE",
+      "base": "Raider Plate"
+    },
+    {
+      "name": "The Leviathan",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Chieftain Cuirass"
+    },
+    {
+      "name": "The Wanderer",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Leather Vest"
+    },
+    {
+      "name": "Torchoak Step",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Reefsteel Greaves"
+    },
+    {
+      "name": "Zerphi's Serape",
+      "namespace": "UNIQUE",
+      "base": "Runemastered Reckoner Jacket"
+    },
+    {
+      "name": "Bloodbound Essence",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Essence of the Sanguar",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Bat Idol",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 10)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 11)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 12)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 13)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 14)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 15)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 16)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 17)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 18)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 19)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 20)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 4)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 5)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 6)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 7)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 8)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Spirit Gem (Level 9)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 1)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 10)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 11)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 12)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 13)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 14)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 15)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 16)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 17)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 18)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 19)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 2)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 20)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 3)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 4)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 5)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 6)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 7)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 8)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Skill Gem (Level 9)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Scattered Fragments",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Support Gem",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Support Gem (Level 1)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Support Gem (Level 2)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Support Gem (Level 3)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Support Gem (Level 4)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Uncut Support Gem (Level 5)",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Toxic Residue",
+      "namespace": "GEM",
+      "base": null
+    },
+    {
+      "name": "Anoint in Blood",
+      "namespace": "UNIQUE",
+      "base": "Irradiated Tablet"
+    },
+    {
+      "name": "Runeforged Glass Shank",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runeforged Crone Knife",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runeforged Bloodletting Dagger",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runeforged Shortsword",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runeforged Sanctuary Sword",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runeforged Piercing Crossbow",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Runeforged Sturdy Crossbow",
+      "namespace": "ITEM",
+      "base": null
+    },
+    {
+      "name": "Ancestral Arbalest",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Piercing Crossbow"
+    },
+    {
+      "name": "Bluetongue",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Shortsword"
+    },
+    {
+      "name": "Edge of Confluence",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Arced Blade"
+    },
+    {
+      "name": "Gatecrasher",
+      "namespace": "UNIQUE",
+      "base": "Sturdy Crossbow"
+    },
+    {
+      "name": "Gatecrasher",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Sturdy Crossbow"
+    },
+    {
+      "name": "Goldshaper",
+      "namespace": "UNIQUE",
+      "base": "Construct Hammer"
+    },
+    {
+      "name": "Greentusk",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Sanctuary Sword"
+    },
+    {
+      "name": "Redbeak",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Shortsword"
+    },
+    {
+      "name": "Seske's Spoon",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Crone Knife"
+    },
+    {
+      "name": "Splinter of Lorrata",
+      "namespace": "UNIQUE",
+      "base": "Hardwood Spear"
+    },
+    {
+      "name": "Splinter of Lorrata",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Hardwood Spear"
+    },
+    {
+      "name": "Viper's Pledge",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Bloodletting Dagger"
+    },
+    {
+      "name": "Winter's Bite",
+      "namespace": "UNIQUE",
+      "base": "Runeforged Glass Shank"
+    },
+    {
+      "name": "Zalatl's Ire",
+      "namespace": "UNIQUE",
+      "base": "Condemned Talisman"
+    }
+  ],
+  "unresolved": [],
+  "limits": [
+    "Localized parser snapshots follow the maintained EE2 data; 1.0.1 supplements are English.",
+    "New socketables without EE2 augment definitions do not have inferred socket effects.",
+    "Stash layouts require in-game screenshot verification; no coordinates are inferred from patch notes."
+  ]
+}

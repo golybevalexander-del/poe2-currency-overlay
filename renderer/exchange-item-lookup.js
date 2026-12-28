@@ -4,7 +4,7 @@
     if (database && database.ready) {
       const entries = ['ITEM', 'GEM'].flatMap((namespace) => database.itemByRef(namespace, name) || []);
       const entry = entries.find((item) => !apiId || item.tradeTag === apiId) || entries[0];
-      if (entry && entry.icon) return entry.icon;
+      if (entry && /^(?:https:\/\/web\.poecdn\.com\/|ee2:\/\/root\/data\/artwork\/)/.test(entry.icon || '')) return entry.icon;
     }
     return catalogIcon || '';
   }

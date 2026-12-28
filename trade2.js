@@ -6,6 +6,8 @@
 // windows per policy and honor server-reported bans + 429 Retry-After.
 
 const { net } = require('electron');
+const { readBody } = require('./app/http-body');
+const MAX_RESPONSE_BYTES = 8 * 1024 * 1024;
 
 // GGG serves the trade API on language subdomains, and the LISTING DATA comes back in
 // that language - item names, mod text, everything. Always querying www meant a Russian
@@ -126,16 +128,14 @@ function raw(method, path, bodyObj, host) {
     request.setHeader('Accept', 'application/json');
     if (body) request.setHeader('Content-Type', 'application/json');
     request.on('response', (res) => {
-      let data = '';
-      res.on('data', (c) => (data += c));
-      res.on('end', () => {
+      readBody(res, MAX_RESPONSE_BYTES, () => request.abort(), 'Trade API').then((data) => {
         const headers = {};
         for (const k of Object.keys(res.headers)) {
           const v = res.headers[k];
           headers[k.toLowerCase()] = Array.isArray(v) ? v[0] : v;
         }
         resolve({ status: res.statusCode, headers, body: data });
-      });
+      }).catch(reject);
     });
     request.on('error', reject);
     if (body) request.write(body);

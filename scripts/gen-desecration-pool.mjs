@@ -32,7 +32,7 @@ const EQUIP_TAGS = new Set([
   "energy_shield", "evasion", "not_str", "not_dex", "not_int",
   "wand", "staff", "warstaff", "sceptre", "bow", "crossbow",
   "claw", "dagger", "spear", "flail", "mace", "axe", "sword", "talisman",
-  "weapon", "one_hand_weapon", "two_hand_weapon", "melee", "caster", "ranged", "marksman",
+  "weapon", "one_hand_weapon", "two_hand_weapon", "melee", "caster", "ranged", "marksman", "trap", "trap_tool",
   // regular jewels (Emerald/Ruby/Sapphire/Diamond) - desecratable via Preserved Cranium.
   // Time-Lost/radius jewels are deliberately excluded: poe2db states the jewel
   // desecrated-exclusive pool "only rolls on regular jewels, not Time-Lost jewels".
@@ -53,17 +53,19 @@ const statLines = fs.readFileSync(path.join(ROOT, "renderer", "vendor", "ee2", "
 const matcherToHash = new Map();
 for (const line of statLines) {
   if (!line.trim()) continue;
-  const stat = JSON.parse(line);
-  const ids = (stat.trade && stat.trade.ids) || {};
-  const hash = ["explicit", "implicit", "fractured", "desecrated", "crafted", "rune", "enchant"]
-    .map((k) => ids[k] && ids[k][0]).find(Boolean);
-  if (!hash) continue;
-  const h = hash.split(".").pop();
-  for (const m of stat.matchers || []) {
-    for (const key of [m.string, m.advanced]) {
-      if (key) {
-        const n = normTemplate(key);
-        if (!matcherToHash.has(n)) matcherToHash.set(n, h);
+  const record = JSON.parse(line);
+  for (const stat of record.stats || [record]) {
+    const ids = (stat.trade && stat.trade.ids) || {};
+    const hash = ["explicit", "implicit", "fractured", "desecrated", "crafted", "rune", "enchant"]
+      .map((k) => ids[k] && ids[k][0]).find(Boolean);
+    if (!hash) continue;
+    const h = hash.split(".").pop();
+    for (const m of stat.matchers || []) {
+      for (const key of [m.string, m.advanced]) {
+        if (key) {
+          const n = normTemplate(key);
+          if (!matcherToHash.has(n)) matcherToHash.set(n, h);
+        }
       }
     }
   }

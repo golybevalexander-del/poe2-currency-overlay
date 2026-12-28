@@ -30,6 +30,15 @@ export enum ItemInfluence {
 // }
 
 export interface ParsedItem {
+  originalName?: string;
+  equipmentProperties?: {
+    armour?: number;
+    evasion?: number;
+    energyShield?: number;
+    runicWard?: number;
+    block?: number;
+    spirit?: number;
+  };
   rarity?: ItemRarity;
   itemLevel?: number;
   armourAR?: number;

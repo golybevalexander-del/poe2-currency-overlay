@@ -70,6 +70,17 @@
   --li-sanctified:#e0c060; --li-unidentified:#6fc6c0; --li-unrevealed:#a77fdf; --li-twice:#ff4a3a;
   --k-craft-tag:#78a0dc; --k-desec-tag:#caa9e0;
 
+  /* Equipment-slot identity: the same colour on its card and contribution tags. */
+  --gear-slot-helmet:#8db4d0; --gear-slot-body:#8ec97a;
+  --gear-slot-gloves:#d8b06a; --gear-slot-boots:#caa9e0;
+  --gear-slot-belt:#d99574; --gear-slot-amulet:#6fc6c0;
+  --gear-slot-ring-left:#dba3c5; --gear-slot-ring-right:#adb775;
+  --gear-slot-weapon-I:#a3a3ff; --gear-slot-offhand-I:#67baa5;
+  --gear-slot-weapon-II:#c3aff0; --gear-slot-offhand-II:#9ac8b5;
+  --gear-slot-life-flask:#dc9195; --gear-slot-mana-flask:#78a0dc;
+  --gear-slot-charm-1:#b7c89b; --gear-slot-charm-2:#b8ae8a; --gear-slot-charm-3:#cda8a0;
+  --gear-slot-charm-4:#80b8c5; --gear-slot-charm-5:#c9b576; --gear-slot-charm-6:#b29cce;
+
   /* desecrate: its own green identity, plus the outcome verdicts */
   --des-tx:#cfe6a8; --des-tx-hi:#d8ffb0; --des-opt-tx:#eaffcf; --des-prompt:#a7ff4a;
   --des-aux:#6f7d64; --des-dim-tx:#8a80a8; --des-other:#c9b6ff; --des-down:#d8a49c;

@@ -5,6 +5,7 @@ import type {
   AugmentDataByAugment,
   AugmentDataByTradeId,
   Stat,
+  StatOrGroup,
   StatMatcher,
   TranslationDict,
 } from "./interfaces";
@@ -48,6 +49,7 @@ export let STAT_BY_MATCH_STR: (
   name: string,
 ) => { matcher: StatMatcher; stat: Stat } | undefined = () => undefined;
 export let STAT_BY_REF: (name: string) => Stat | undefined = () => undefined;
+export let STAT_BY_MATCH_STR_V2: (name: string) => StatOrGroup | undefined = () => undefined;
 export let STATS_ITERATOR: (
   includes: string,
   andIncludes?: string[],
@@ -228,10 +230,13 @@ async function loadStats(language: string) {
     if (start === -1) return undefined;
     start = indexRef[start * INDEX_WIDTH + 1];
     const end = ndjson.indexOf("\n", start);
-    return JSON.parse(ndjson.slice(start, end));
+    const record = JSON.parse(ndjson.slice(start, end)) as StatOrGroup;
+    const stats = "stats" in record ? record.stats : [record];
+    return stats.find((stat) => stat.ref === ref && "pseudo" in stat.trade.ids)
+      || stats.find((stat) => stat.ref === ref);
   };
 
-  STAT_BY_MATCH_STR = function (matchStr: string) {
+  STAT_BY_MATCH_STR_V2 = function (matchStr: string) {
     let start = dataBinarySearch(
       indexMatcher,
       Number(fnv1a(matchStr, { size: 32 })),
@@ -241,19 +246,27 @@ async function loadStats(language: string) {
     if (start === -1) return undefined;
     start = indexMatcher[start * INDEX_WIDTH + 1];
     const end = ndjson.indexOf("\n", start);
-    const stat = JSON.parse(ndjson.slice(start, end)) as Stat;
-
-    const matcher = stat.matchers.find(
-      (m) => m.string === matchStr || m.advanced === matchStr,
-    );
-    if (!matcher) {
-      // console.log('fnv1a32 collision')
-      return undefined;
-    }
+    const record = JSON.parse(ndjson.slice(start, end)) as StatOrGroup;
+    const stats = "stats" in record ? record.stats : [record];
+    return stats.some((stat) => stat.matchers.some((m) =>
+      m.string === matchStr || m.advanced === matchStr)) ? record : undefined;
+  };
+  STAT_BY_MATCH_STR = function (matchStr: string) {
+    const record = STAT_BY_MATCH_STR_V2(matchStr);
+    if (!record) return undefined;
+    const stats = ("stats" in record ? record.stats : [record]).filter((stat) =>
+      stat.matchers.some((m) => m.string === matchStr || m.advanced === matchStr));
+    if (stats.length !== 1) return undefined;
+    const stat = stats[0];
+    const matcher = stat.matchers.find((m) => m.string === matchStr || m.advanced === matchStr)!;
     return { stat, matcher };
   };
 
-  STATS_ITERATOR = ndjsonFindLines<Stat>(ndjson);
+  STATS_ITERATOR = function* (includes: string, andIncludes: string[] = []) {
+    for (const record of ndjsonFindLines<StatOrGroup>(ndjson)(includes, andIncludes)) {
+      yield* "stats" in record ? record.stats : [record];
+    }
+  };
 }
 
 // assertion, to avoid regressions in stats.ndjson

@@ -1,6 +1,9 @@
 'use strict';
 // Separate additive catalog: upstream's generated English catalog remains untouched.
 Object.assign(window.I18N_CATALOGS.en, {
+  'fork.release.league': 'Conquerors of Wraeclast is available through Auto or the league list. Saved league choices are kept.',
+  'fork.release.compatibility': 'PoE2 1.0.1 test build. English item names include the new release items; other parser languages follow the bundled EE2 snapshot. Unknown modifiers still need review.',
+  'fork.release.stash_warning': 'PoE2 1.0.1: stash layouts and the price dialog still need in-game verification. New slots or controller/co-op layouts may be missed. Check captured counts before trusting totals.',
   'movers.tab': 'Market Movers',
   'movers.show_tab': 'Show Market Movers tab',
   'movers.subtitle': 'Find direct trades returning more items for your currency.',
