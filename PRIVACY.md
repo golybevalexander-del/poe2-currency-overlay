@@ -9,6 +9,16 @@ Completed-hour responses are cached locally under the fork profile for up to 72
 hours; JSON export is a user-initiated local download. Names/icons from Scout are
 not market evidence. Market Movers' bundled category snapshot does not require
 runtime requests to its community source. Neither tab implements game automation.
+Character Gear stores only the item text you explicitly paste and confirm,
+slot states, save timestamps and the chosen weapon set in the local fork
+profile's `gear-loadout.json`. Parsing and equipment calculations stay on your
+PC. It does not import your character, read game files, capture inventory
+screenshots, or send item text/stats to a price/search service. Item icons may
+load from GGG's existing image CDN. Repaired missing icons and clearly generic
+fallbacks are bundled locally and served by the app's `ee2://` protocol; this
+adds no runtime request to RePoE, GitHub or another image provider.
+Clear import or Mark empty removes that
+slot's text from the current saved loadout; cancellation never saves a paste.
 The following upstream policy is retained for attribution and describes the
 original application; the disabled submission/update behaviors do not apply to
 this fork.

@@ -20,7 +20,7 @@
     const slot = el('span', '?', 'mm-icon-slot'); slot.title = window.t('barter.icon_missing');
     const url = window.exchangeItemIconUrl ? window.exchangeItemIconUrl(item) :
       window.ExchangeItemLookup.icon(item.text, item.apiId, window.EE2, item.icon);
-    if (!url || !/^https:\/\/web\.poecdn\.com\//.test(url)) return slot;
+    if (!url || !/^(?:https:\/\/web\.poecdn\.com\/|ee2:\/\/root\/data\/artwork\/)/.test(url)) return slot;
     const img = el('img', null, 'mm-icon'); img.alt = ''; img.src = url;
     img.addEventListener('error', () => { img.remove(); slot.textContent = '?'; slot.title = window.t('barter.icon_missing'); }, { once: true });
     slot.replaceChildren(img); slot.title = ''; return slot;

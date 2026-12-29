@@ -28,3 +28,10 @@ test('Currency volume formatter calls the same helper and both entry points load
     assert.ok(html.indexOf('trade-volume.js') < html.indexOf('direct-barter.js'));
   }
 });
+
+test('trade quantities accept finite numeric values and reject malformed feed values', () => {
+  for (const value of ['<b>sample</b>', '', ' ', 'Infinity', -1, Infinity, NaN, {}, []]) {
+    assert.equal(formatQuantity(value, translate), '-');
+  }
+  assert.equal(formatQuantity('2500', translate), '2.5k');
+});

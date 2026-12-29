@@ -82,10 +82,15 @@ function firstOnly(map, key, offset, stats) {
   const st = { dups: 0 };
   for (const { line, offset } of lines(text)) {
     const rec = JSON.parse(line);
-    firstOnly(byRef, rec.ref, offset, st);
-    for (const m of rec.matchers ?? []) {
-      if (m.string) firstOnly(byMatcher, m.string, offset, st);
-      if (m.advanced) firstOnly(byMatcher, m.advanced, offset, st);
+    for (const stat of rec.stats || [rec]) {
+      if (typeof stat.ref !== "string" || !Array.isArray(stat.matchers)) {
+        throw new Error("Unsupported EE2 stat schema");
+      }
+      firstOnly(byRef, stat.ref, offset, st);
+      for (const m of stat.matchers) {
+        if (m.string) firstOnly(byMatcher, m.string, offset, st);
+        if (m.advanced) firstOnly(byMatcher, m.advanced, offset, st);
+      }
     }
   }
   console.log(`stats-ref.index.bin     ${writeIndex("stats-ref.index.bin", byRef)} keys`);

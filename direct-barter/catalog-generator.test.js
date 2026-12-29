@@ -20,6 +20,7 @@ test('catalog regeneration retains items absent from the latest hour and existin
     traded: new Set([existing]),
     baseItems: { [existing]: { name: 'Exalted Orb', item_class: 'StackableCurrency' } },
     nameToApi: new Map([['exalted orb', { apiId: 'different-api-id', category: 'currency' }]]),
+    staticIcons: new Map(),
     norm: (s) => s.toLowerCase(), slug: (s) => s.toLowerCase().replaceAll(' ', '-'),
     CLASS_LABEL: { StackableCurrency: 'currency' }
   };

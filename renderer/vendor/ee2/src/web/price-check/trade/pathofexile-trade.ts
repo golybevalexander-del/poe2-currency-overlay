@@ -92,6 +92,7 @@ export const CATEGORY_TO_TRADE_ID = new Map([
   [ItemCategory.Tablet, "map.tablet"],
   [ItemCategory.MapFragment, "map.fragment"],
   [ItemCategory.Talisman, "weapon.talisman"],
+  [ItemCategory.Trap, "weapon.trap"],
   [ItemCategory.Waystone, "map.waystone"],
 ]);
 

@@ -164,6 +164,8 @@ const parsers: Array<ParserFn | { virtual: VirtualParserFn }> = [
   parseFilledCoffin,
   parseMirrored,
   parseSanctified,
+  parseFracturedStatus,
+  parseFlaskHelp,
   parseSentinelCharge,
   parseLogbookArea,
   parseLogbookArea,
@@ -487,6 +489,14 @@ function parseFractured(item: ParserState) {
   }
 }
 
+function parseFracturedStatus(section: string[], item: ParsedItem): SectionParseResult {
+  if (section.length === 1 && section[0] === _$.FRACTURED_ITEM) {
+    item.isFractured = true;
+    return "SECTION_PARSED";
+  }
+  return "SECTION_SKIPPED";
+}
+
 function pickCorrectVariant(item: ParserState) {
   performance.mark("pickCorrectVariant");
   if (!item.info.disc) return;
@@ -579,6 +589,7 @@ function parseNamePlate(section: string[]) {
     rarity: undefined,
     category: undefined,
     name,
+    originalName: name,
     baseType,
     isUnidentified: false,
     isCorrupted: false,
@@ -955,6 +966,14 @@ function parseArmour(section: string[], item: ParsedItem) {
   }
   if (item.rarity === "Unique") {
     // undo everything
+    item.equipmentProperties = {
+      ...item.equipmentProperties,
+      armour: item.armourAR ?? item.equipmentProperties?.armour,
+      evasion: item.armourEV ?? item.equipmentProperties?.evasion,
+      energyShield: item.armourES ?? item.equipmentProperties?.energyShield,
+      runicWard: item.armourRW ?? item.equipmentProperties?.runicWard,
+      block: item.armourBLOCK ?? item.equipmentProperties?.block,
+    };
     item.armourAR = undefined;
     item.armourEV = undefined;
     item.armourES = undefined;
@@ -1076,6 +1095,7 @@ function parseWeapon(section: string[], item: ParsedItem) {
     }
     if (line.startsWith(_$.BASE_SPIRIT)) {
       item.weaponSPIRIT = parseInt(line.slice(_$.BASE_SPIRIT.length), 10);
+      item.equipmentProperties = { ...item.equipmentProperties, spirit: item.weaponSPIRIT };
       isParsed = "SECTION_PARSED";
       continue;
     }
@@ -1211,8 +1231,17 @@ export function parseModifiersPoe2(section: string[], item: ParsedItem) {
     };
     foundAnyMods = parseStatsFromMod(lines, item, { info: modInfo, stats: [] });
   } else {
+    const groups: Array<{ modType: ModifierType; lines: string[] }> = [];
     for (const statLines of section) {
-      let { modType, lines } = parseModType([statLines]);
+      const { modType, lines } = parseModType([statLines]);
+      const previous = groups[groups.length - 1];
+      if (previous?.modType === modType) previous.lines.push(...lines);
+      else groups.push({ modType, lines: [...lines] });
+    }
+    // Keep adjacent same-scope lines together: a multiline modifier may start
+    // with an otherwise valid standalone stat, including exclusive rarity.
+    for (const group of groups) {
+      let { modType, lines } = group;
       if (
         modType === ModifierType.Explicit &&
         item.category === ItemCategory.Relic
@@ -1223,7 +1252,7 @@ export function parseModifiersPoe2(section: string[], item: ParsedItem) {
       const found = parseStatsFromMod(lines, item, {
         info: { type: modType, tags: [] },
         stats: [],
-      });
+      }, true);
       foundAnyMods = found || foundAnyMods;
 
       if (modType === ModifierType.Veiled) {
@@ -1369,6 +1398,23 @@ function parseFlask(section: string[], item: ParsedItem) {
   }
 
   return isParsed;
+}
+
+function parseFlaskHelp(section: string[], item: ParsedItem): SectionParseResult {
+  if (item.category !== ItemCategory.Flask) return "PARSER_SKIPPED";
+  const help = "Right click to drink. Can only hold charges while in belt. Refill at Wells or by killing monsters.";
+  for (let start = 0; start < section.length; start++) {
+    let text = "";
+    for (let end = start + 1; end <= section.length; end++) {
+      text += (text ? " " : "") + section[end - 1].replace(/\s+/g, " ").trim();
+      if (!help.startsWith(text)) break;
+      if (text === help) {
+        section.splice(start, end - start);
+        return section.length ? "SECTION_SKIPPED" : "SECTION_PARSED";
+      }
+    }
+  }
+  return "SECTION_SKIPPED";
 }
 
 function parseJewelery(section: string[], item: ParsedItem) {
@@ -1760,8 +1806,9 @@ function parseStatsFromMod(
   lines: string[],
   item: ParsedItem,
   modifier: ParsedModifier,
+  separateStats = false,
 ): boolean {
-  item.newMods.push(modifier);
+  if (!separateStats || modifier.info.type === ModifierType.Veiled) item.newMods.push(modifier);
 
   if (modifier.info.type === ModifierType.Veiled) {
     return true;
@@ -1777,7 +1824,7 @@ function parseStatsFromMod(
     const parsedStat = tryParseTranslation(
       stat.value,
       modifier.info.type,
-      item.category,
+      { itemCategory: item.category, itemRarity: item.rarity, refName: item.info.refName },
     );
 
     // fully skip builtin skills
@@ -1803,7 +1850,10 @@ function parseStatsFromMod(
 
     // if (parsedStat && validTradeIds && validTradeIds.length) {
     if (parsedStat) {
-      modifier.stats.push(parsedStat);
+      parsedStat.text = stat.value.string;
+      if (separateStats) {
+        item.newMods.push({ info: { ...modifier.info }, stats: [parsedStat] });
+      } else modifier.stats.push(parsedStat);
 
       stat = statIterator.next(true);
     } else {

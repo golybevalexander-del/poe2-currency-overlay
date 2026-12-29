@@ -105,6 +105,7 @@
     'weapon.onemace': ['mace', 'melee', 'one_hand_weapon', 'weapon'], 'weapon.twomace': ['mace', 'melee', 'two_hand_weapon', 'weapon'],
     'weapon.claw': ['claw', 'melee', 'one_hand_weapon', 'weapon'], 'weapon.dagger': ['dagger', 'melee', 'one_hand_weapon', 'weapon'],
     'weapon.spear': ['spear', 'melee', 'one_hand_weapon', 'weapon'], 'weapon.flail': ['flail', 'melee', 'one_hand_weapon', 'weapon'],
+    'weapon.trap': ['trap', 'trap_tool', 'weapon'],
     // jewels: base tags come from the item DB per base (Ruby=strjewel, Sapphire=intjewel,
     // Emerald=dexjewel, Diamond=all); this fallback covers all three when the base is unknown
     'jewel': ['strjewel', 'dexjewel', 'intjewel'], 'jewel.abyss': ['strjewel', 'dexjewel', 'intjewel'],

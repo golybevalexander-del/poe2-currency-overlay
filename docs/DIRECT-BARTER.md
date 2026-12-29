@@ -106,7 +106,7 @@ The fork profile/cache is under
 
 ### Windows installer
 
-The local Windows x64 installer for **3.0.7-barter.1** is
+The local Windows x64 installer for **3.0.7-barter.3** is
 `dist\POE2-Direct-Barter-Fork-Setup.exe`. It installs per user and creates desktop
 and Start Menu shortcuts; the installed app does not require Node/npm.
 It is unsigned, so Windows may show a SmartScreen warning. Upstream automatic
@@ -126,6 +126,8 @@ vendored EE2 MIT notice, README and privacy statement. The installer itself has
 not yet been installed/uninstalled for acceptance testing. Installation,
 shortcuts, settings persistence and in-game hotkeys still need manual review
 before distribution. Exit the upstream overlay before testing shared hotkeys.
+For the PoE2 1.0.1 data changes and remaining full-release checks, see
+[game compatibility](GAME-COMPATIBILITY.md).
 
 ## Manual review checklist
 

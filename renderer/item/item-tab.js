@@ -182,6 +182,14 @@
   // and priced fine, which is the precedent: a denominator can still have a useful price.
   // Divine and chaos in particular are the numbers people most want to see.
   const CURRENCY_SKIP = new Set(['exalted']);
+  // Renamed items can retain an old EE2 trade tag; pricing uses the current CX ID.
+  function currencyTagFor(info, fallbackName, unique = false) {
+    if (unique) return null;
+    const name = info && (info.refName || info.name) || fallbackName;
+    const current = name && CX_BY_NAME.get(String(name).toLowerCase());
+    const tag = current || (info && info.tradeTag);
+    return tag && !CURRENCY_SKIP.has(tag) ? tag : null;
+  }
   const cel = (tag, cls, html) => { const e = document.createElement(tag); if (cls) e.className = cls; if (html != null) e.innerHTML = html; return e; };
   const cesc = (s) => String(s == null ? '' : s).replace(/[&<>"']/g, (c) => ({ '&': '&amp;', '<': '&lt;', '>': '&gt;', '"': '&quot;', "'": '&#39;' }[c]));
   const fmtNum = (n) => (n >= 100 ? Math.round(n).toLocaleString() : n >= 10 ? n.toFixed(1) : n.toFixed(2));
@@ -1052,6 +1060,7 @@
       // item art from the EE2 base/unique db (null on a db miss - header shows no
       // icon then) + socket count for the pips overlay
       icon: (parsed.info && parsed.info.icon) || null,
+      iconFallback: !!parsed.info?.iconFallback,
       sockets: sockCount,
       // actual quality on the item (null when it has no Quality line) - seeds the
       // header q-range control the same way itemLevel seeds the ilvl one
@@ -1075,18 +1084,7 @@
       mods: allMods,
       // exchangeable non-gear currency gets a quick exchange-value lookup instead
       // of a whisper search (raw crafting orbs excluded - see CURRENCY_SKIP)
-      currencyTag: (() => {
-        const t = parsed.info && parsed.info.tradeTag;
-        if (t && !CURRENCY_SKIP.has(t)) return t;
-        // CX-only currency/fragments (no poe2scout tradeTag) still get an
-        // exchange value via the currency-exchange feed - match by name.
-        if (!t && parsed.rarity !== 'Unique') {
-          const nm = (parsed.info && parsed.info.name) || baseType;
-          const cx = nm && CX_BY_NAME.get(String(nm).toLowerCase());
-          if (cx) return cx;
-        }
-        return null;
-      })(),
+      currencyTag: currencyTagFor(parsed.info, baseType, parsed.rarity === 'Unique'),
       currencyName: (parsed.info && parsed.info.name) || baseType || null,
       currencyIcon: (parsed.info && parsed.info.icon) || null,
       // the copied stack's own count ("Stack Size: 14/20" -> 14), for a whole-stack total
@@ -2051,7 +2049,7 @@
     'Body Armour', 'Helmet', 'Gloves', 'Boots', 'Shield', 'Buckler', 'Focus', 'Quiver',
     'One Hand Mace', 'Two Hand Mace', 'One Hand Axe', 'Two Hand Axe',
     'One Hand Sword', 'Two Hand Sword', 'Dagger', 'Claw', 'Flail',
-    'Bow', 'Crossbow', 'Wand', 'Sceptre', 'Staff', 'Warstaff', 'Spear',
+    'Bow', 'Crossbow', 'Wand', 'Sceptre', 'Staff', 'Warstaff', 'Spear', 'TrapTool',
     'Map', 'TowerAugment',
   ]);
 
@@ -2069,18 +2067,8 @@
     // so a typed search built a bare model, fell through to a whisper search and showed
     // no price at all. Resolve it the same way toModel does: the item db's tradeTag,
     // else the CX feed matched on display name.
-    const currencyTag = (() => {
-      try {
-        const rec = (window.EE2.itemByRef('ITEM', hit.refName) || [])[0];
-        const tag = rec && rec.tradeTag;
-        if (tag && !CURRENCY_SKIP.has(tag)) return tag;
-        if (!tag && !isUnique) {
-          const cx = CX_BY_NAME.get(String(hit.name || '').toLowerCase());
-          if (cx) return cx;
-        }
-      } catch { /* not a currency, fall through to the normal search */ }
-      return null;
-    })();
+    const record = (window.EE2.itemByRef(hit.namespace, hit.refName) || [])[0];
+    const currencyTag = currencyTagFor(record, hit.refName || hit.name, isUnique);
     // Keep the existing mod filters ONLY when the new pick is gear that rolls its own
     // mods - swapping one rare ring base for another, where the filters still mean
     // something. Everything with fixed contents (a Mirror, an Omen, a Soul Core, a
@@ -2097,6 +2085,7 @@
           name: isUnique ? hit.refName : null,
           type: isUnique ? null : hit.refName,
           icon: hit.icon || null,
+          iconFallback: !!record?.iconFallback,
           rarity: isUnique ? 'Unique' : null,
           mods: [], props: [],
           itemLevel: null, isGem, gemLevel: null,
@@ -2112,6 +2101,7 @@
           name: null,
           type: hit.refName,
           icon: hit.icon || state.item.icon || null,
+          iconFallback: !!record?.iconFallback,
         };
     if (fresh) {
       state.itemOriginal = JSON.parse(JSON.stringify(state.item));
@@ -2694,6 +2684,10 @@
     return [mk('Bramble Coil', 2, 'divine', 0.92, 2), mk('Dusk Signet', 4, 'divine', 1.04, 1), mk('Sovereign Band', 7, 'divine', 1.12, 5)];
   }
   window.ItemTab = {
+    async parseEquipment(text) {
+      await ensureInit(text);
+      return window.EE2.parse(text);
+    },
     async prepareExchangeLookup(text) { await ensureInit(text); },
     async exchangeClipboardName(text) {
       await ensureInit(text);
@@ -2782,13 +2776,14 @@
     { key: 'barter', id: 'tab-barter', closeable: true },
     { key: 'movers', id: 'tab-movers', closeable: true },
     { key: 'items', id: 'tab-items', closeable: false },
+    { key: 'gear', id: 'tab-gear', closeable: true },
     { key: 'desec', id: 'tab-desecrate', closeable: true },
     { key: 'networth', id: 'tab-networth', closeable: true },
     { key: 'regex', id: 'tab-regex', closeable: true },
     { key: 'grandex', id: 'tab-grandex', closeable: true },
   ];
   const metaOf = (key) => TAB_META.find((t) => t.key === key);
-  const tabVis = { barter: true, movers: true, desec: true, regex: true, grandex: true, networth: true };
+  const tabVis = { barter: true, movers: true, gear: true, desec: true, regex: true, grandex: true, networth: true };
   let tabOrder = TAB_META.map((t) => t.key);
 
   function activeKey() {
@@ -2914,6 +2909,8 @@
     $('barter-root').classList.toggle('hidden', which !== 'barter');
     $('tab-movers').classList.toggle('active', which === 'movers');
     $('movers-root').classList.toggle('hidden', which !== 'movers');
+    $('tab-gear').classList.toggle('active', which === 'gear');
+    $('gear-root').classList.toggle('hidden', which !== 'gear');
     if (which !== 'movers' && window.MarketMovers) window.MarketMovers.deactivate();
     $('tab-desecrate').classList.toggle('active', which === 'desec');
     const nwTab = $('tab-networth'); if (nwTab) nwTab.classList.toggle('active', which === 'networth');
@@ -2940,6 +2937,7 @@
     if (which === 'grandex' && window.GrandEx) window.GrandEx.render();
     if (which === 'barter' && window.DirectBarter) window.DirectBarter.render();
     if (which === 'movers' && window.MarketMovers) window.MarketMovers.render();
+    if (which === 'gear' && window.CharacterGear) window.CharacterGear.render();
   }
 
   // ---------- wiring ----------
@@ -2948,6 +2946,7 @@
     $('tab-barter').addEventListener('click', () => setTab('barter'));
     $('tab-movers').addEventListener('click', () => setTab('movers'));
     $('tab-items').addEventListener('click', () => setTab('items'));
+    $('tab-gear').addEventListener('click', () => setTab('gear'));
     $('tab-desecrate').addEventListener('click', () => setTab('desec'));
     { const t = $('tab-networth'); if (t) t.addEventListener('click', () => setTab('networth')); }
     { const t = $('tab-regex'); if (t) t.addEventListener('click', () => setTab('regex')); }
@@ -2960,12 +2959,14 @@
       tabVis.desec = c.showDesecrateTab !== false;
       tabVis.barter = c.showBarterTab !== false;
       tabVis.movers = c.showMoversTab !== false;
+      tabVis.gear = c.showGearTab !== false;
       tabVis.regex = c.showRegexTab !== false;
       tabVis.grandex = c.showGrandExTab !== false;
       tabVis.networth = c.showNetWorthTab !== false;
       tabOrder = normalizeOrder(c.tabOrder);
       applyTabOrder();
-      let last = ['currency', 'barter', 'movers', 'items', 'desec', 'networth', 'regex', 'grandex'].includes(c.lastTab) ? c.lastTab : 'currency';
+      let last = ['currency', 'barter', 'movers', 'items', 'gear', 'desec', 'networth', 'regex', 'grandex'].includes(c.lastTab) ? c.lastTab : 'currency';
+      if (last === 'gear' && !tabVis.gear) last = 'currency';
       if (last === 'barter' && !tabVis.barter) last = 'currency';
       if (last === 'movers' && !tabVis.movers) last = 'currency';
       // never reopen INTO a hidden tab
@@ -2977,6 +2978,12 @@
     document.addEventListener('paste', async (e) => {
       const text = e.clipboardData && e.clipboardData.getData('text');
       if (!text) return;
+      if (activeKey() === 'gear' && $('settings').classList.contains('hidden')) {
+        if (e.target.closest && e.target.closest('#gear-import-text')) return;
+        e.preventDefault();
+        window.CharacterGear.capture(text);
+        return;
+      }
       // paste on the Regex tab seeds the builder from the copied waystone/tablet
       const rxRoot = $('regex-root');
       if (rxRoot && !rxRoot.classList.contains('hidden')) {

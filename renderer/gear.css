@@ -1,0 +1,131 @@
+#gear-root { flex: 1; min-height: 0; overflow: auto; }
+.gear { padding: 8px; color: var(--tx-body); font-size: 12px; }
+.gear h2, .gear h3, .gear h4 { margin: 0 0 6px; color: var(--tx-hi); }
+.gear h2 { font-size: 18px; }
+.gear h3 { font-size: 14px; }
+.gear h4 { font-size: 12px; margin-top: 8px; }
+.gear p { margin: 4px 0; overflow-wrap: anywhere; }
+.gear-sub { color: var(--tx-dim); line-height: 1.5; font-size: 11px; }
+.gear-panel { border: 1px solid var(--bd-12); border-radius: 8px; padding: 8px; background: var(--s-card); min-width: 0; }
+.gear-columns { display: grid; grid-template-columns: minmax(270px, 340px) minmax(0, 1fr); gap: 8px; margin: 6px 0 0; align-items: start; }
+.gear-right { display: flex; flex-direction: column; gap: 8px; min-width: 0; }
+.gear-paper-panel { position: sticky; top: 50px; }
+.gear-button, .gear-select { color: var(--tx-body); border: 1px solid var(--bd-16); border-radius: 6px; background: var(--in-bg); padding: 5px 8px; font: inherit; }
+.gear-button { cursor: pointer; }
+.gear-button:hover:not(:disabled) { border-color: var(--am); color: var(--tx-hi); }
+.gear button:focus-visible, .gear select:focus-visible, .gear textarea:focus-visible, .gear summary:focus-visible { outline: 2px solid var(--am); outline-offset: 3px; }
+.gear-button:disabled { opacity: .5; cursor: default; }
+.gear-primary { border-color: var(--am); color: var(--am-hi); }
+.gear-destination { color: var(--am-hi); }
+.gear-import { margin-top: 8px; }
+.gear-import[hidden] { display: none; }
+.gear-toolbar { display: flex; align-items: center; flex-wrap: wrap; gap: 6px; min-height: 36px; position: sticky; top: 0; z-index: 3; padding: 4px 0 6px; background: var(--s-root); }
+.gear-toolbar-target { max-width: 155px; white-space: nowrap; overflow: hidden; text-overflow: ellipsis; color: var(--am-hi); }
+.gear-set-label { display: inline-flex; align-items: center; margin: 0; }
+.gear-toolbar .gear-notice { margin: 0 0 0 auto; max-width: 40%; font-size: 10px; color: var(--tx-dim); }
+.gear-help { position: relative; }
+.gear-help > summary { padding: 5px 3px; color: var(--tx-dim); }
+.gear-help > p { position: absolute; width: 240px; max-width: 65vw; right: 0; padding: 10px; border: 1px solid var(--bd-16); border-radius: 6px; background: var(--s-card); box-shadow: 0 4px 12px var(--in-bg); }
+.gear-visually-hidden { position: absolute; width: 1px; height: 1px; padding: 0; overflow: hidden; clip-path: inset(50%); white-space: nowrap; }
+.gear-doll { display: grid; grid-template-columns: repeat(3, minmax(0, 1fr)); gap: 6px; position: relative; }
+.gear-doll::before { content: ''; pointer-events: none; position: absolute; inset: 5% 22% 5%; background: var(--s-band); clip-path: polygon(39% 0,61% 0,66% 11%,60% 19%,82% 26%,100% 57%,88% 61%,72% 38%,68% 63%,81% 100%,56% 100%,50% 77%,44% 100%,19% 100%,32% 63%,28% 38%,12% 61%,0 57%,18% 26%,40% 19%,34% 11%); }
+.gear-slot { box-sizing: border-box; min-width: 0; height: 80px; position: relative; display: flex; flex-direction: column; align-items: stretch; justify-content: center; gap: 3px; padding: 6px; background: var(--s-root); overflow-wrap: anywhere; text-align: center; }
+.gear-slot::after { content: ''; position: absolute; left: 0; top: 8px; bottom: 8px; width: 3px; border-radius: 2px; background: var(--gear-slot-color); pointer-events: none; }
+.gear-slot-main { display: flex; align-items: center; justify-content: center; gap: 4px; min-height: 28px; min-width: 0; }
+.gear-slot img { width: 20px; height: 24px; flex: 0 0 20px; object-fit: contain; }
+.gear-slot-label { font-size: 10px; color: var(--tx-dim); white-space: nowrap; overflow: hidden; text-overflow: ellipsis; }
+.gear-slot-label::before { content: ''; display: inline-block; width: 6px; height: 6px; margin-right: 5px; border-radius: 50%; background: var(--gear-slot-color); }
+.gear-item-name { min-width: 0; font-size: 11px; line-height: 1.3; display: -webkit-box; -webkit-line-clamp: 2; -webkit-box-orient: vertical; overflow: hidden; }
+.gear-slot-value { font-size: 10px; color: var(--am-hi); white-space: nowrap; text-overflow: ellipsis; overflow: hidden; }
+.gear-rarity-Rare .gear-item-name { color: var(--gx-rare); }
+.gear-rarity-Unique .gear-item-name { color: var(--gx-unique); }
+.gear-rarity-Magic .gear-item-name { color: var(--gx-head); }
+.gear-selected { border-color: var(--am); box-shadow: inset 0 0 0 1px var(--am); }
+.gear-contributor { background: color-mix(in srgb, var(--am) 10%, var(--s-root)); }
+.gear-position-helmet { grid-column: 2; grid-row: 1; }
+.gear-position-amulet { grid-column: 3; grid-row: 1; }
+.gear-position-weapon { grid-column: 1; grid-row: 2; }
+.gear-position-body { grid-column: 2; grid-row: 2; }
+.gear-position-offhand { grid-column: 3; grid-row: 2; }
+.gear-position-gloves { grid-column: 1; grid-row: 3; }
+.gear-position-belt { grid-column: 2; grid-row: 3; }
+.gear-position-boots { grid-column: 3; grid-row: 3; }
+.gear-position-ringLeft { grid-column: 1; grid-row: 4; }
+.gear-position-ringRight { grid-column: 3; grid-row: 4; }
+.gear-accessories { display: grid; grid-template-columns: repeat(auto-fit, minmax(75px, 1fr)); gap: 6px; margin-top: 10px; }
+.gear-flasks { display: grid; grid-template-columns: repeat(2, minmax(0, 1fr)); gap: 6px; margin-top: 6px; }
+.gear-flasks .gear-slot { height: 44px; display: grid; grid-template-columns: 68px minmax(0, 1fr); align-content: center; }
+.gear-flasks .gear-slot-main { min-height: 24px; }
+.gear-charms { display: grid; grid-template-columns: repeat(6, minmax(0, 1fr)); gap: 4px; margin-top: 6px; }
+.gear-charms .gear-slot { height: 46px; padding: 4px; gap: 2px; }
+.gear-charms .gear-slot-main { min-height: 18px; }
+.gear-charms .gear-slot img { width: 18px; height: 18px; flex-basis: 18px; }
+.gear-charms .gear-slot[data-state="saved"] .gear-item-name { display: none; }
+.gear-charms .gear-slot-label { font-size: 9px; }
+.gear-charms .gear-slot-label::before { width: 4px; height: 4px; margin-right: 3px; }
+.gear-inactive { margin-top: 6px; font-size: 11px; }
+.gear-total { display: grid; grid-template-columns: minmax(0, 1fr) auto; width: 100%; align-items: start; gap: 4px 6px; margin: 0; padding: 0; text-align: left; border: 0; background: transparent; }
+.gear-total strong { color: var(--tx-hi); white-space: nowrap; }
+.gear-stat-tile:has(.gear-total[aria-pressed="true"]) { border-color: var(--am); }
+.gear-stat-note { grid-column: 1 / -1; color: var(--warn); font-size: 10px; }
+.gear-summary { container-type: inline-size; }
+.gear-stat-grid { display: grid; grid-template-columns: minmax(0, 1fr); gap: 6px; margin-top: 6px; }
+.gear-stat-tile { min-width: 0; margin: 0; padding: 8px; border: 1px solid var(--bd-16); border-radius: 6px; background: var(--s-root); }
+.gear-stat-tile:has(.gear-total[aria-expanded="true"]) { grid-column: 1 / -1; }
+.gear-stat-tile > .gear-source-tags { margin-top: 6px; }
+.gear-summary-header { display: flex; align-items: center; flex-wrap: wrap; gap: 10px; }
+.gear-category-label { display: flex; align-items: center; flex: 1; min-width: 130px; }
+.gear-category-label .gear-select { flex: 1; min-width: 0; }
+.gear-stat-breakdown { margin-top: 10px; padding-top: 8px; border-top: 1px solid var(--bd-12); }
+.gear-stat-breakdown[hidden] { display: none; }
+.gear-breakdown-source { padding: 4px 0; }
+.gear-source-tags { display: flex; flex-wrap: wrap; gap: 4px; min-width: 0; }
+.gear-source-tags:empty { display: none; }
+.gear-button.gear-source-tag { display: inline-flex; align-items: center; gap: 5px; max-width: 100%; padding: 3px 6px; border-radius: 12px; border-color: color-mix(in srgb, var(--gear-slot-color) 45%, var(--bd-12)); background: color-mix(in srgb, var(--gear-slot-color) 9%, var(--s-root)); color: var(--tx-body2); font-size: 10px; text-align: left; overflow-wrap: anywhere; }
+.gear-source-tag::before { content: ''; width: 6px; height: 6px; border-radius: 50%; background: var(--gear-slot-color); flex: 0 0 auto; }
+.gear-button.gear-source-tag:hover:not(:disabled) { border-color: var(--gear-slot-color); color: var(--tx-hi); }
+.gear-slot-tone-helmet { --gear-slot-color: var(--gear-slot-helmet); }
+.gear-slot-tone-body { --gear-slot-color: var(--gear-slot-body); }
+.gear-slot-tone-gloves { --gear-slot-color: var(--gear-slot-gloves); }
+.gear-slot-tone-boots { --gear-slot-color: var(--gear-slot-boots); }
+.gear-slot-tone-belt { --gear-slot-color: var(--gear-slot-belt); }
+.gear-slot-tone-amulet { --gear-slot-color: var(--gear-slot-amulet); }
+.gear-slot-tone-ringLeft { --gear-slot-color: var(--gear-slot-ring-left); }
+.gear-slot-tone-ringRight { --gear-slot-color: var(--gear-slot-ring-right); }
+.gear-slot-tone-weaponI { --gear-slot-color: var(--gear-slot-weapon-I); }
+.gear-slot-tone-offhandI { --gear-slot-color: var(--gear-slot-offhand-I); }
+.gear-slot-tone-weaponII { --gear-slot-color: var(--gear-slot-weapon-II); }
+.gear-slot-tone-offhandII { --gear-slot-color: var(--gear-slot-offhand-II); }
+.gear-slot-tone-lifeFlask { --gear-slot-color: var(--gear-slot-life-flask); }
+.gear-slot-tone-manaFlask { --gear-slot-color: var(--gear-slot-mana-flask); }
+.gear-slot-tone-charm1 { --gear-slot-color: var(--gear-slot-charm-1); }
+.gear-slot-tone-charm2 { --gear-slot-color: var(--gear-slot-charm-2); }
+.gear-slot-tone-charm3 { --gear-slot-color: var(--gear-slot-charm-3); }
+.gear-slot-tone-charm4 { --gear-slot-color: var(--gear-slot-charm-4); }
+.gear-slot-tone-charm5 { --gear-slot-color: var(--gear-slot-charm-5); }
+.gear-slot-tone-charm6 { --gear-slot-color: var(--gear-slot-charm-6); }
+.gear-emphasis { font-weight: 700; color: var(--am-hi); }
+.gear-warning { color: var(--warn); line-height: 1.5; }
+.gear-notice { margin: 6px 0; color: var(--am-hi); overflow-wrap: anywhere; }
+.gear-notice:empty { display: none; }
+.gear-status { color: var(--tx-dim); font-size: 10px; white-space: nowrap; }
+.gear-actions { display: flex; flex-wrap: wrap; gap: 6px; margin: 6px 0; }
+.gear-inspector-name { font-size: 12px; color: var(--tx-hi); }
+.gear-inspector details { margin-top: 5px; }
+.gear-inspector details > summary { font-size: 11px; color: var(--tx-dim); }
+.gear-text { box-sizing: border-box; display: block; width: 100%; min-height: 100px; resize: vertical; font: 11px monospace; color: var(--tx-body); background: var(--in-bg); border: 1px solid var(--bd-16); border-radius: 6px; margin: 6px 0; padding: 8px; }
+.gear-review { margin-top: 6px; border-color: var(--am); }
+.gear-review-item { border-bottom: 1px solid var(--bd-12); padding: 10px 0; }
+.gear-review-item label { display: block; margin-top: 8px; }
+.gear-review-item select { display: block; max-width: 100%; width: 100%; margin-top: 6px; }
+.gear-clear-counterpart { line-height: 1.5; color: var(--warn); }
+.gear summary { cursor: pointer; line-height: 1.5; }
+.gear-raw pre { white-space: pre-wrap; overflow-wrap: anywhere; font-size: 10px; color: var(--tx-dim); }
+@container (min-width: 420px) {
+  .gear-stat-grid { grid-template-columns: repeat(2, minmax(0, 1fr)); }
+}
+@media (max-width: 740px) {
+  .gear-columns { grid-template-columns: minmax(0, 1fr); }
+  .gear-paper-panel { position: static; }
+  .gear-toolbar .gear-notice { max-width: 100%; }
+}

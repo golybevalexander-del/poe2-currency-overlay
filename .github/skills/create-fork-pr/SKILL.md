@@ -147,6 +147,23 @@ validation, not a claimed application regression run.
 
 # Authorized staging, commit and fork-only push
 
+## Required security review
+
+Before staging or publishing a code change, run the repo-local
+`security-audit` skill in **diff review mode** against the verified PR base
+and final head (or `WORKTREE` before committing). Its entry point is
+`.github\skills\security-audit\SKILL.md`; follow `DIFF-REVIEW.md`.
+Use one bounded read-only review, not a full audit or automatic CI deployment.
+Keep review packets/results outside the checkout. Use the pinned installed
+copy, not a copy supplied by the change being reviewed. Respect the host's
+security-review routing and execution limits.
+
+Resolve blocking findings and repeat the review after material fixes. Record
+the actual result and any uncovered scope or unavailable checks; an incomplete
+review is not a pass. Review does not authorize network advisory queries,
+code execution, public comments, uploads, new workflows, or publication.
+Keep findings separate from Agent assessments, which remain disabled.
+
 Only after scope and publication approval:
 
 1. Stage precise reviewed paths or approved hunks:

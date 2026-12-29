@@ -1,0 +1,2819 @@
+{
+  "source": "https://github.com/repoe-fork/poe2",
+  "revision": "cc38b76790fe8acd7443188a16d52139c8c7eba8",
+  "generated": "2026-12-28",
+  "repaired": {
+    "en": {
+      "exact": 606,
+      "fallback": 414
+    },
+    "ru": {
+      "exact": 561,
+      "fallback": 374
+    },
+    "de": {
+      "exact": 561,
+      "fallback": 374
+    },
+    "fr": {
+      "exact": 561,
+      "fallback": 374
+    },
+    "es": {
+      "exact": 561,
+      "fallback": 374
+    },
+    "pt": {
+      "exact": 561,
+      "fallback": 374
+    }
+  },
+  "files": [
+    "Art/2DItems/Amulets/Basetypes/BloodstoneAmulet.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex01.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex02.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex03.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex04.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex05.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex06.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex07.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex08.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex10.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDex13.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt01.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt02.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt03.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt04.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt05.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt06.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt08.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt09.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyDexInt10.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt01.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt02.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt03.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt04.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt05.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt06.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt07.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt08.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt09.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt11.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt12.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyInt13.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr01.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr03.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr04.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr05.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr06.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr07.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr08.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr09.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr10.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr11.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr12.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyIntStr13.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr01.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr03.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr05.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr06.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr07.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr08.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStr10.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex01.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex02.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex03.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex04.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex05.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex06.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex07.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex08.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDex11.webp",
+    "Art/2DItems/Armours/BodyArmours/Basetypes/BodyStrDexInt02.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/FallenFormation.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/HuskOfDreams.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/Kingsguard.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/Loreweave.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/Pragmatism.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/TheDancingMirage.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/TheRoadWarrior.webp",
+    "Art/2DItems/Armours/BodyArmours/Uniques/ZerphisSerape.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsDex02.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsDex03.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsDex04.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsDex05.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt01.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt02.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsDexInt03.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsInt01.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsInt02.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsInt03.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsInt04.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsInt05.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsIntStr02.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStr01.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStr02.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStr03.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStr04.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStr05.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStr06.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStr08.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex01.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex02.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex03.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex04.webp",
+    "Art/2DItems/Armours/Boots/Basetypes/BootsStrDex06.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex01.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex02.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex04.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex05.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex06.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDex07.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt01.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt02.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt03.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesDexInt04.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt01.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt02.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt03.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt04.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt05.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt06.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesInt07.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr01.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr02.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr03.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesIntStr04.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr01.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr02.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr03.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr04.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr05.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStr07.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex01.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex02.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex03.webp",
+    "Art/2DItems/Armours/Gloves/Basetypes/GlovesStrDex04.webp",
+    "Art/2DItems/Armours/Gloves/Uniques/AerisvanesWings.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex01.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex02.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex03.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex05.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex06.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex07.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex08.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex09.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDex10.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt01.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt02.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt03.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt04.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt05.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt06.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt07.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetDexInt08.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt01.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt02.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt03.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt04.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt05.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt06.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt07.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt08.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt10.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetInt11.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr01.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr02.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr03.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr04.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr05.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr06.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr07.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetIntStr08.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr01.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr02.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr03.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr04.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr05.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr06.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr08.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr09.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr10.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStr11.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex01.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex02.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex03.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex04.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex05.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex06.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex07.webp",
+    "Art/2DItems/Armours/Helmets/Basetypes/HelmetStrDex08.webp",
+    "Art/2DItems/Armours/Helmets/Uniques/HornsOfBrynden.webp",
+    "Art/2DItems/Belts/Basetypes/Belt09.webp",
+    "Art/2DItems/Belts/Basetypes/Belt11.webp",
+    "Art/2DItems/Belts/Uniques/Byrnabas.webp",
+    "Art/2DItems/Belts/Uniques/Infernoclasp.webp",
+    "Art/2DItems/Currency/Expedition2/GameWarpRuneUniqueFragment.webp",
+    "Art/2DItems/Flasks/Basetypes/FlaskMana09.webp",
+    "Art/2DItems/Gems/New/BurstShotStormblastSkillGem.webp",
+    "Art/2DItems/Gems/New/LingeringMirageSkillGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/AmbrosiaSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/AmbushSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ArmourBreakSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/BiddingSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/BlindSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/BloodintheEyesSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/BrutalitySupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ChanceToNotConsumeAmmoSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ColdPenetrationSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/CorpseConservationSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/CrazedMinionsSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/DamagePerBoltReloadedRecentlySupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/DazingSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/DurabilitySupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/EmpoweredSparksSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ExplosiveGrowthSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ExtendedComboSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/FantheFlamesSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/FasterAttackSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/FasterCastSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/FasterProjectilesSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/FontOfRageSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/GroundEffectDurationSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ImmolationSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/InevitableCriticalsSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/InhibitorSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/InterludeSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/JaggedGroundSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/LifeFlaskSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/LivingLightningSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/LongFuseSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/MarkedForDrainSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/NovaProjectilesSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/OverchargeSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/OverpowerSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ProfanitySupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/RemnantReachSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/RuptureSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/SearingFlameSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/SingleOutSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/SlowerProjectilesSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/SpectralArrowsSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/StunningMagicSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/SwiftAfflictionSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/TemperedValourSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/ThrilloftheKillSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/TotemPlacementSpeedSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/UpheavalSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/UpwellingSupportGem.webp",
+    "Art/2DItems/Gems/New/NewSupport/WeaponElementalDamageSupportGem.webp",
+    "Art/2DItems/Gems/New/RapidShotStormblastSkillGem.webp",
+    "Art/2DItems/Jewels/Timeless.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus01.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus02.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus03.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus04.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus05.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus06.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus07.webp",
+    "Art/2DItems/Offhand/Foci/Basetypes/Focus08.webp",
+    "Art/2DItems/Offhand/Shields/Buckler01.webp",
+    "Art/2DItems/Offhand/Shields/Buckler02.webp",
+    "Art/2DItems/Offhand/Shields/Buckler03.webp",
+    "Art/2DItems/Offhand/Shields/Buckler04.webp",
+    "Art/2DItems/Offhand/Shields/Buckler05.webp",
+    "Art/2DItems/Offhand/Shields/Buckler06.webp",
+    "Art/2DItems/Offhand/Shields/Buckler09.webp",
+    "Art/2DItems/Offhand/Shields/Buckler11.webp",
+    "Art/2DItems/Offhand/Shields/Buckler12.webp",
+    "Art/2DItems/Offhand/Shields/Buckler13.webp",
+    "Art/2DItems/Offhand/Shields/Crest01.webp",
+    "Art/2DItems/Offhand/Shields/Crest02.webp",
+    "Art/2DItems/Offhand/Shields/Crest03.webp",
+    "Art/2DItems/Offhand/Shields/Crest04.webp",
+    "Art/2DItems/Offhand/Shields/Crest06.webp",
+    "Art/2DItems/Offhand/Shields/Shield01.webp",
+    "Art/2DItems/Offhand/Shields/Shield04.webp",
+    "Art/2DItems/Offhand/Shields/Shield09.webp",
+    "Art/2DItems/Offhand/Shields/Shield10.webp",
+    "Art/2DItems/Offhand/Shields/Shield11.webp",
+    "Art/2DItems/Offhand/Shields/Tower01.webp",
+    "Art/2DItems/Offhand/Shields/Tower02.webp",
+    "Art/2DItems/Offhand/Shields/Tower03.webp",
+    "Art/2DItems/Offhand/Shields/Tower04.webp",
+    "Art/2DItems/Offhand/Shields/Tower06.webp",
+    "Art/2DItems/Offhand/Shields/Tower07.webp",
+    "Art/2DItems/Offhand/Shields/Tower08.webp",
+    "Art/2DItems/Offhand/Shields/Tower09.webp",
+    "Art/2DItems/Offhand/Talismans/ChangelingTalisman.webp",
+    "Art/2DItems/Offhand/Talismans/CondemnedTalisman.webp",
+    "Art/2DItems/Offhand/Talismans/FamilialTalisman.webp",
+    "Art/2DItems/Offhand/Talismans/NettleTalisman.webp",
+    "Art/2DItems/Offhand/Talismans/RoaringTalisman.webp",
+    "Art/2DItems/Offhand/Talismans/ViciousTalisman.webp",
+    "Art/2DItems/Offhand/Talismans/WingbeatTalisman.webp",
+    "Art/2DItems/Rings/Basetypes/IronRing.webp",
+    "Art/2DItems/Rings/MirrorRing.webp",
+    "Art/2DItems/Rings/Uniques/EmberheartSeal.webp",
+    "Art/2DItems/Rings/Uniques/RimeveilSeal.webp",
+    "Art/2DItems/Rings/Uniques/StormforgedSeal.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger01.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger02.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger03.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger04.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger05.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger06.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger07.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger08.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger09.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger10.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger12.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Basetypes/Dagger13.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Daggers/Uniques/Nevermelt.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Flails/Flail01.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Flails/Flail02.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Flails/Flail03.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Flails/Flail04.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Flails/Flail05.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe01.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe02.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe03.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe04.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe06.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe09.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe11.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandAxes/Basetypes/1HAxe12.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace01.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace03.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace04.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace05.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace06.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandMaces/Basetypes/1HMace09.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear01.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear02.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear03.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear04.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear05.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear06.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear07.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear11.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/1HSpear12.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSpears/Uniques/SplinterOfLorrata.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword01.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword02.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword03.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword04.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword05.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword07.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword08.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword09.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword10.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword11.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Basetypes/1HSword12.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Bluetongue.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/OneHandSwords/Uniques/Redbeak.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Scepters/Basetypes/Sceptre08.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand01.webp",
+    "Art/2DItems/Weapons/OneHandWeapons/Wands/Basetypes/Wand10.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow01.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow02.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow03.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow04.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow05.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow06.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow08.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow10.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow12.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Bows/Basetypes/Bow13.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow01.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow02.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow03.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow05.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow06.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow09.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Crossbows/2HCrossbow10.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff01.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff02.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff04.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/Staves/Basetypes/Staff07.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandAxes/Basetypes/2HAxe01.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandAxes/Basetypes/2HAxe02.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandAxes/Basetypes/2HAxe03.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandAxes/Basetypes/2HAxe04.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandAxes/Basetypes/2HAxe06.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandAxes/Basetypes/2HAxe07.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandAxes/Basetypes/2HAxe09.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace01.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace02.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace03.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace04.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace05.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace06.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace07.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace08.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace09.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace10.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace11.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace12.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandMaces/Basetypes/2HMace13.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword01.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword02.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword03.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword04.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword05.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword06.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword07.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword08.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword09.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword10.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword11.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword12.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Basetypes/2HSword13.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/TwoHandSwords/Unique/EdgeOfConfluence.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff01.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff02.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff03.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff05.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff06.webp",
+    "Art/2DItems/Weapons/TwoHandWeapons/WarStaves/Warstaff10.webp"
+  ],
+  "unresolved": [
+    {
+      "namespace": "GEM",
+      "name": "Abundant Remnants I",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Abundant Remnants II",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Ancestral Advantage",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Ancestral Inferno",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Arcane Parry",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Armour Implosion",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Atmospheric Mana",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Beguiling Shades",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Blade Conduit",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Blade Eruption",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Blade of Night",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Blade Plunge",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Blade Vortex",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Blood Rage",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Blood Reave",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Bloodied Blade",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Bloodthirst",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Breaking Pin",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Calculated Traps",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Chain Reaction",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Charged Slash",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Cleaving Stance",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Cloak of Darkness",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Cloud Of Vipers",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Cluster Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Cobra Lash",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Cold Inhibitor",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Conceal",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Concussive Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Contingency Plan",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Cyclone",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Dark Torture",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Darktongue's Reproach",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Deatheater",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Decay",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Defensive Stance",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Detonate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Dismember I",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Dismember II",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Duplicity",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Earthrend",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Echoing Strikes",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Eclipse",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Electrocution Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Engage",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Eroding Sands",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Ethereal Knives",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Eviscerate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Excision",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Explosive Retreat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Fire Inhibitor",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Fire Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Freezing Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Galvanising Blades I",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Galvanising Blades II",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Gladiator's Prowess",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Glorious Carnage",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Gouge",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Greatwolf's Bane",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Grim Bargain",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Grounding Rod",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Growing Storm",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Haemorrhage",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Hyrri's Draw",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Imminent Doom",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Impaling Blade I",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Impaling Blade II",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Impaling Blade III",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Infernal Empowerment",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Inferno",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Infusion Inhibitor",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Inner Rage",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Innocence's Ambition",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Intimidate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Jagged Edge",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Lightning Inhibitor",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Lunar Bombardment",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Lundara's Gale",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Meginord's Pride",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Molten Forge",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Multitrap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Ngamahu's Fire",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Nightmare",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Null Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Open Wound",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Open Wound II",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Overchannel",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Overpowering Fury",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Perforate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Pestilent Volley",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Pinned",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Poison Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Prolonged Electrocution",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Quench",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Rain of Steel",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Rending Dash",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Reprieve",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Resilient Shades I",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Resilient Shades II",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sand and Death",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sand Scour",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sandblast",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sandstorm",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Scattered Fragments",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Scrap Collector",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Seething Metal",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sevira's Devotion",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sevira's Malice",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Shadow Assault",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Shadow Extraction",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sharpened Blades",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Shattering Parry",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Shock and Awe",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Shroud",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Silas' Hunger",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sin's Lament",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Sitting Duck",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Skewer",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Skitterbots",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Slicing Winds",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Solerai's Spite",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Soul Extraction",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Spirits of Solerai",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Splintering Ice",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Stunforged",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Toxic Residue",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Uncut Skill Gem",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Uncut Spirit Gem",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Uncut Support Gem",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Unstable Ground",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Vampirism",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Viper Strike",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Viper's Bite",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Viridi's Lead",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Volatile Shades",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Weaver's Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Whirling Blades",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Whispers of the Damned",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Wind Blades",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "GEM",
+      "name": "Worldcutter",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Abyssal Cuirass",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Adorned Coat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Adorned Gloves",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Aeonic Quarterstaff",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Amphora Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Ancient Leggings",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Anima Quarterstaff",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Arcane Raiment",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Arsonist's Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Assassin Garb",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Attuned Focus",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Basket Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Belted Coat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Blacksteel Tower Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Bladed Shoes",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Bladed Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Brazier Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Burnished Gauntlets",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Champion Cuirass",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Chronal Sceptre",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Clamping Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Clay Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Clockwork Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Colosseum Plate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Conduit Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Conqueror Plate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Covetous Blade",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Cumbrous Crossbow",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Cursed Blade",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Dedalian Crossbow",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Defiant Tower Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Deified Crest Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Destroyer Mitts",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Double Limb Bow",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Dread Longsword",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Elaborate Sandals",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Embroidered Boots",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Empyreal Crest Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Engraved Bracers",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Enlightened Robe",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Enriched Bloodstone Amulet",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Enriched Crimson Amulet",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Esoteric Crossbow",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Execratus Hammer",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Extravagant Crossbow",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Featherweight Boots",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Flexile Sabatons",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Furtive Wraps",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Gilt Leggings",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Gladiator Armour",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Glorious Plate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Golden Visage",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Gothic Sword",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Graceful Quarterstaff",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Greatsword",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Hardleather Coat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Heavy Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Holy Longsword",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Hook Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Jaw Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Lamellar Mail",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Lead Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Leatherplate Boots",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Lethal Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Lumen Mace",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Masterwork Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Mechanised Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Medallion Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Monument Greaves",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Noble Circlet",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Oracular Focus",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Ornate Gauntlets",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Overclad Armour",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Phalanx Tower Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Pious Leggings",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Pious Quarterstaff",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Plumed Cap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Prospero's Coin",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Radiant Focus",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Reckoner Jacket",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Refined Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Righteous Cuffs",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Abyssal Cuirass",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Adorned Coat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Adorned Gloves",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Arcane Raiment",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Assassin Garb",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Attuned Focus",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Belted Coat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Blacksteel Tower Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Bladed Shoes",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Burnished Gauntlets",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Champion Cuirass",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Colosseum Plate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Conqueror Plate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Defiant Tower Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Deified Crest Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Destroyer Mitts",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Elaborate Sandals",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Elegant Focus",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Embroidered Boots",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Empyreal Crest Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Engraved Bracers",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Enlightened Robe",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Flexile Sabatons",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Furtive Wraps",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Gilt Leggings",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Gladiator Armour",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Glorious Plate",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Hardleather Coat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Lamellar Mail",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Leatherplate Boots",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Magus Focus",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Monument Greaves",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Noble Circlet",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Ornate Gauntlets",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Overclad Armour",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Phalanx Tower Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Pious Leggings",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Plumed Cap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Reckoner Jacket",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Righteous Cuffs",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Shortbow",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Signet Cuffs",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Stoic Crest Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Strider Vest",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Studded Sandals",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Tournament Mail",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Umbral Garb",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Utility Wraps",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runeforged Velour Shoes",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Adorned Coat",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Ancient Leggings",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Arcane Raiment",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Assassin Garb",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Blacksteel Tower Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Burnished Gauntlets",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Deified Crest Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Destroyer Mitts",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Featherweight Boots",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Furtive Wraps",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Gladiator Armour",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Lamellar Mail",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Monument Greaves",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Plumed Cap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Reckoner Jacket",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Strider Vest",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Torment Club",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Torment Jacket",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Utility Wraps",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Runemastered Velour Shoes",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Searing Wand",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Signet Cuffs",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Snare Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Soul Core of Vizoma",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Spike Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Stoic Crest Shield",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Strider Vest",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Studded Sandals",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Torment Club",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Tournament Mail",
+      "base": null,
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Tyrant Blade",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Umbral Garb",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Urn Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Utility Wraps",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Vampiric Sword",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Velour Shoes",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "ITEM",
+      "name": "Voltaic Trap",
+      "base": null,
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Abyssus",
+      "base": "Goliath Greathelm",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Abyssus",
+      "base": "Runemastered Goliath Greathelm",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Aegis Aurora",
+      "base": "Deified Crest Shield",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Aegis Aurora",
+      "base": "Runemastered Deified Crest Shield",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Agnar",
+      "base": "Vampiric Longsword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Agnar",
+      "base": "Runemastered Vampiric Longsword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Ako's Answer",
+      "base": "Barrier Quarterstaff",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Ancestral Arbalest",
+      "base": "Piercing Crossbow",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Ancestral Arbalest",
+      "base": "Runeforged Piercing Crossbow",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Anoint in Blood",
+      "base": "Irradiated Tablet",
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Ashcaller",
+      "base": "Searing Wand",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Belmund's Bandolier",
+      "base": "Loaded Belt",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Belmund's Bane",
+      "base": "Winged Dagger",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Benevolence",
+      "base": "Commander Sword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Bonemeld",
+      "base": "Gold Amulet",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Cradle of Blood",
+      "base": "Anemic Flask",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Daresso's Defiance",
+      "base": "Gladiator Armour",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Daresso's Defiance",
+      "base": "Runemastered Gladiator Armour",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Death's Hand",
+      "base": "Clasped Sceptre",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Demigod's Virtue",
+      "base": "Golden Visage",
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Dreadroar",
+      "base": "Bloodstone Amulet",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Dreamer's Benediction",
+      "base": "Spiral Wraps",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Dreamer's Benediction",
+      "base": "Runemastered Spiral Wraps",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Duskblight",
+      "base": "Bold Sabatons",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Duskblight",
+      "base": "Runemastered Bold Sabatons",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Elysium",
+      "base": "Sickle Sword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Ervig's Cane",
+      "base": "Druidic Staff",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Fellflight",
+      "base": "Stellar Amulet",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Fidelio",
+      "base": "Shaded Mask",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Fidelio",
+      "base": "Runemastered Shaded Mask",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Gatecrasher",
+      "base": "Sturdy Crossbow",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Gatecrasher",
+      "base": "Runeforged Sturdy Crossbow",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Goldshaper",
+      "base": "Construct Hammer",
+      "reason": "No unambiguous exact-name exported artwork"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Grasp of Undeath",
+      "base": "Galvanic Wand",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Greentusk",
+      "base": "Sanctuary Sword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Greentusk",
+      "base": "Runeforged Sanctuary Sword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Hand of Weeping Black",
+      "base": "Rattling Sceptre",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Hiltless",
+      "base": "Arced Blade",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Hiltless",
+      "base": "Runeforged Arced Blade",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Hinekora's Will",
+      "base": "Stellar Amulet",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Kaom's Roots",
+      "base": "Monument Greaves",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Kaom's Roots",
+      "base": "Runemastered Monument Greaves",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Makoto",
+      "base": "Cursed Blade",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Nighthowl",
+      "base": "Lunar Amulet",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Nightwalker",
+      "base": "Frayed Shoes",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Nightwalker",
+      "base": "Runemastered Frayed Shoes",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Oro's Sacrifice",
+      "base": "Twilight Longsword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Pale Sovereign's Demand",
+      "base": "Diamond",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Penance",
+      "base": "Conscripted Instrument",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Reins of the Lord",
+      "base": "Scarlet Pendant",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Riptide",
+      "base": "Seaglass Spear",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Sable Edge",
+      "base": "Covetous Blade",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Screamcatcher",
+      "base": "Roaring Staff",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Seske's Spoon",
+      "base": "Crone Knife",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Seske's Spoon",
+      "base": "Runeforged Crone Knife",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Seven-League Step",
+      "base": "Featherweight Boots",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Seven-League Step",
+      "base": "Runemastered Featherweight Boots",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Shattered Moon",
+      "base": "Frigid Wand",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Shiversting",
+      "base": "Bastard Sword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Shiversting",
+      "base": "Runeforged Bastard Sword",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Siegebreaker",
+      "base": "Ornate Belt",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Solerai's Radiance",
+      "base": "Plate Belt",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Sorrowshroud",
+      "base": "Ascetic Garb",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Sorrowshroud",
+      "base": "Runemastered Ascetic Garb",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Spinehail",
+      "base": "Penetrating Quiver",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Stalwart Ode",
+      "base": "Laminate Buckler",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Stalwart Ode",
+      "base": "Runemastered Laminate Buckler",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Celestial Brace",
+      "base": "Destroyer Mitts",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Celestial Brace",
+      "base": "Runemastered Destroyer Mitts",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Flame of Hope",
+      "base": "Tribal Bow",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Hallowed Monarch",
+      "base": "Lavish Crown",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Hallowed Monarch",
+      "base": "Runemastered Lavish Crown",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Honoured Dead",
+      "base": "Closed Helm",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Honoured Dead",
+      "base": "Runemastered Closed Helm",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Leviathan",
+      "base": "Chieftain Cuirass",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Leviathan",
+      "base": "Runemastered Chieftain Cuirass",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Sands of Time",
+      "base": "Chronal Sceptre",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Thaumic Draw",
+      "base": "Volant Quiver",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Wanderer",
+      "base": "Leather Vest",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Wanderer",
+      "base": "Runemastered Leather Vest",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "The Watcher in the Dark",
+      "base": "Rotwood Oar",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Torchoak Step",
+      "base": "Reefsteel Greaves",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Torchoak Step",
+      "base": "Runemastered Reefsteel Greaves",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Vile Communion",
+      "base": "Lapis Amulet",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Viper's Pledge",
+      "base": "Bloodletting Dagger",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Viper's Pledge",
+      "base": "Runeforged Bloodletting Dagger",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Windripper",
+      "base": "Greatbow",
+      "reason": "Artwork file absent from pinned export"
+    },
+    {
+      "namespace": "UNIQUE",
+      "name": "Zalatl's Ire",
+      "base": "Condemned Talisman",
+      "reason": "Artwork file absent from pinned export"
+    }
+  ],
+  "notice": "Exact-name game artwork from the pinned RePoE export. Original game assets belong to Grinding Gear Games. No guessed images or runtime artwork downloads."
+}

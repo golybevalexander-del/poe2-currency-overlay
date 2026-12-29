@@ -1,6 +1,6 @@
 {
   "name": "poe2-direct-barter-fork",
-  "version": "3.0.7-barter.2",
+  "version": "3.0.7-barter.3",
   "description": "Hotkey-toggled currency price overlay for Path of Exile 2 - live rates, arbitrage signals, 7d trends",
   "main": "main.js",
   "scripts": {
@@ -19,7 +19,12 @@
     "test:barter": "node --test direct-barter/*.test.js",
     "test:barter-smoke": "electron scripts/smoke-direct-barter.js",
     "test:barter-ux": "electron scripts/smoke-barter-ux.js",
-    "test:movers-ux": "electron scripts/smoke-market-movers.js"
+    "test:movers-ux": "electron scripts/smoke-market-movers.js",
+    "test:release": "node scripts/smoke-release.js",
+    "test:gear": "node --test gear/*.test.js",
+    "test:app": "node --test app/*.test.js",
+    "test:gear-ux": "node scripts/smoke-release.js --gear",
+    "update:artwork": "node scripts/update-item-artwork.mjs"
   },
   "build": {
     "appId": "com.golybevalexander.poe2directbarter",
@@ -29,15 +34,20 @@
     },
     "files": [
       "main.js",
+      "app/trust.js",
+      "app/http-body.js",
+      "app/preview-files.js",
       "reprice.js",
       "focus-native.js",
       "linux-focus.js",
       "preload.js",
       "trade2.js",
+      "leagues.js",
       "cx-feed.js",
       "cx-map.json",
       "cx-catalog.json",
       "direct-barter/**",
+      "gear/**",
       "renderer/**",
       "LICENSE",
       "PRIVACY.md",

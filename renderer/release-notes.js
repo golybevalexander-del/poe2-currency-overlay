@@ -6,6 +6,24 @@
 // each cut; the popup and the history viewer both read from here automatically.
 window.RELEASE_NOTES = [
   {
+    version: '3.0.7-barter.3',
+    date: '2026-12-28',
+    title: 'PoE2 1.0.1 local test build.',
+    notes: [
+      'Conquerors of Wraeclast:',
+      'League selection also checks the official trade list, so a new league can appear before Scout indexes it. Your saved league is not changed.',
+      'Price Check:',
+      'Updated item and stat data. Holy Longsword and the new trap weapon bases are recognized.',
+      'English item search includes the new 1.0.1 amulets, essences, Bat Idol, supports and enabled uniques.',
+      'Updated modifier ranges and Desecrate pools. Unknown modifiers still need review.',
+      'Direct Barter and Market Movers:',
+      'Refreshed exchange names and icons. Historical pair membership is unchanged.',
+      'Test before relying on it:',
+      'Stash slots, screen capture, the price dialog and in-game hotkeys need manual verification with the full-release client.',
+      'Other parser languages use the refreshed EE2 snapshot; the extra 1.0.1 item definitions are English.',
+    ],
+  },
+  {
     version: '3.0.7-barter.1',
     date: '2026-10-18',
     title: "Direct Barter, better item search, and less wasted space.",

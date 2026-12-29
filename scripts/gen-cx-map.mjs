@@ -38,7 +38,16 @@ const CLASS_LABEL = {
   DelveStackableSocketableCurrency: "socketable", Idol: "idol",
 };
 
-const baseItems = await get("https://repoe-fork.github.io/poe2/base_items.min.json");
+const [baseItems, staticData] = await Promise.all([
+  get("https://repoe-fork.github.io/poe2/base_items.min.json"),
+  get("https://www.pathofexile.com/api/trade2/data/static"),
+]);
+const staticIcons = new Map();
+for (const group of staticData.result) for (const item of group.entries) {
+  if (item.text && item.image?.startsWith("/gen/image/")) {
+    staticIcons.set(item.text, `https://web.poecdn.com${item.image}`);
+  }
+}
 
 // apiId continuity: reuse poe2scout ids where they exist (generation-time only)
 const nameToApi = new Map();
@@ -75,7 +84,7 @@ for (const meta of traded) {
   const art = info.visual_identity && info.visual_identity.dds_file;
   catalog[apiId] = {
     text: info.name,
-    icon: art ? `https://web.poecdn.com/image/${art.replace(/\.dds$/, "")}.png` : null,
+    icon: staticIcons.get(info.name) || (art ? `https://web.poecdn.com/image/${art.replace(/\.dds$/, "")}.png` : null),
     category: (scout && scout.category) || CLASS_LABEL[info.item_class] || "other",
   };
 }

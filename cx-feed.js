@@ -11,19 +11,20 @@
 // makes that ratio the volume-weighted average executed rate.
 const https = require('https');
 const path = require('path');
+const { readBody } = require('./app/http-body');
 
 const CX_MAP = require(path.join(__dirname, 'cx-map.json')); // metadata id -> apiId
 const UA = 'poe2-price-overlay (+https://github.com/POE2-VibeTools/poe2-currency-overlay)';
 const HOURS_WINDOW = 3;    // volume-weight the last N complete hours
+const MAX_HOUR_BYTES = 64 * 1024 * 1024;
 const hourCache = new Map(); // hourTs -> markets[] (immutable once fetched)
 
 function getJson(pathname) {
   return new Promise((resolve, reject) => {
-    https.get({ host: 'web.poecdn.com', path: pathname, headers: { 'User-Agent': UA } }, (r) => {
+    const request = https.get({ host: 'web.poecdn.com', path: pathname, headers: { 'User-Agent': UA } }, (r) => {
       if (r.statusCode !== 200) { r.resume(); reject(new Error(`CX HTTP ${r.statusCode}`)); return; }
-      let d = '';
-      r.on('data', (c) => (d += c));
-      r.on('end', () => { try { resolve(JSON.parse(d)); } catch (e) { reject(e); } });
+      readBody(r, MAX_HOUR_BYTES, () => request.destroy(), 'Currency Exchange')
+        .then((text) => resolve(JSON.parse(text))).catch(reject);
     }).on('error', reject);
   });
 }

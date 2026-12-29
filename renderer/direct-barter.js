@@ -21,7 +21,7 @@
     slot.title = text('icon_missing'); slot.setAttribute('aria-label', text('icon_missing'));
     const url = window.exchangeItemIconUrl ? window.exchangeItemIconUrl(item) :
       window.ExchangeItemLookup.icon(item.text, item.apiId, window.EE2, item.icon);
-    if (!url || !/^https:\/\/web\.poecdn\.com\//.test(url)) return slot;
+    if (!url || !/^(?:https:\/\/web\.poecdn\.com\/|ee2:\/\/root\/data\/artwork\/)/.test(url)) return slot;
     const img = el('img', null, 'barter-icon');
     img.src = url;
     img.alt = '';

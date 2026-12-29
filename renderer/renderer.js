@@ -150,8 +150,8 @@ function sparkTooltipHtml(series, itemText, baseText, baseIsExalt) {
       const isLast = i === series.valid.length - 1;
       const day = new Date(p.t).toLocaleDateString(undefined, { month: 'short', day: 'numeric' });
       const cells = baseIsExalt
-        ? `<span>${day}</span><span>${fmt(p.ex)}</span><span>${fmtQty(p.q)}</span>`
-        : `<span>${day}</span><span>${fmt(p.v)}</span><span>${fmt(p.ex)}</span><span>${fmtQty(p.q)}</span>`;
+        ? `<span>${day}</span><span>${fmt(p.ex)}</span><span>${esc(fmtQty(p.q))}</span>`
+        : `<span>${day}</span><span>${fmt(p.v)}</span><span>${fmt(p.ex)}</span><span>${esc(fmtQty(p.q))}</span>`;
       return `<div class="${cls}${isLast ? ' now' : ''}">${cells}</div>`;
     })
     .join('');
@@ -3023,8 +3023,8 @@ async function initSettings() {
     });
   };
   // a tab's own ✕ hides it too - keep the matching Settings switch in sync
-  const TAB_TOGGLE_ID = { movers: 'show-movers-tab', barter: 'show-barter-tab', regex: 'show-regex-tab', grandex: 'show-grandex-tab', networth: 'show-networth-tab', desec: 'show-desecrate-tab' };
-  const TAB_TOGGLE_CFG = { movers: 'showMoversTab', barter: 'showBarterTab', regex: 'showRegexTab', grandex: 'showGrandExTab', networth: 'showNetWorthTab', desec: 'showDesecrateTab' };
+  const TAB_TOGGLE_ID = { gear: 'show-gear-tab', movers: 'show-movers-tab', barter: 'show-barter-tab', regex: 'show-regex-tab', grandex: 'show-grandex-tab', networth: 'show-networth-tab', desec: 'show-desecrate-tab' };
+  const TAB_TOGGLE_CFG = { gear: 'showGearTab', movers: 'showMoversTab', barter: 'showBarterTab', regex: 'showRegexTab', grandex: 'showGrandExTab', networth: 'showNetWorthTab', desec: 'showDesecrateTab' };
   window.setTabToggleChecked = (visKey, checked) => {
     const t = $(TAB_TOGGLE_ID[visKey]);
     if (t) t.checked = !!checked;
@@ -3062,6 +3062,7 @@ async function initSettings() {
   wireTabToggle('show-desecrate-tab', 'showDesecrateTab', 'desec');
   wireTabToggle('show-barter-tab', 'showBarterTab', 'barter');
   wireTabToggle('show-movers-tab', 'showMoversTab', 'movers');
+  wireTabToggle('show-gear-tab', 'showGearTab', 'gear');
 
   // Live-rate sliders (Tab-visible + Background). 4 stops: quiet/low/medium/high.
   const RATE_KEYS = ['quiet', 'low', 'medium', 'high'];

@@ -12,9 +12,9 @@
   const unit = (name, apiId) => {
     if (window.currencyIconsOn && window.currencyIconsOn() && window.currencyIconUrl) {
       const u = window.currencyIconUrl(apiId);
-      if (u) return `<img class="nw-unit-ic" src="${u}" alt="${name}" title="${name}">`;
+      if (u) return `<img class="nw-unit-ic" src="${esc(u)}" alt="${esc(name)}" title="${esc(name)}">`;
     }
-    return name;
+    return esc(name);
   };
   const fmtEx = (n) => n == null ? t('networth.value.none') : Math.round(n).toLocaleString('en-US') + ' ' + unit(t('networth.unit.ex_label'), 'exalted');
   const fmtDiv = (n) => n == null ? null : (n >= 100 ? Math.round(n) : n.toFixed(1)).toLocaleString('en-US') + ' ' + unit(t('networth.unit.div_label'), 'divine');
@@ -571,6 +571,7 @@
     controls.appendChild(gear);
     header.appendChild(controls);
     wrap.appendChild(header);
+    wrap.appendChild(el('div', 'nw-notice nw-warn', esc(t('fork.release.stash_warning'))));
     { const xb = experimentalBanner(); if (xb) wrap.appendChild(xb); }
     { const lg = reliabilityLegend(); if (lg) wrap.appendChild(lg); }
 

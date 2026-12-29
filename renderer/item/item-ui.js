@@ -36,8 +36,9 @@
   };
 
   function priceHtml(p) {
-    if (!p || p.amount == null) return '<span class="cur">unpriced</span>';
-    return `${p.amount} ${curUnitHtml(p.currency, 'cur')}${divAside(p)}`;
+    if (!p || !['number', 'string'].includes(typeof p.amount) || !String(p.amount).trim()
+      || !Number.isFinite(Number(p.amount)) || Number(p.amount) < 0) return '<span class="cur">unpriced</span>';
+    return `${esc(p.amount)} ${curUnitHtml(p.currency, 'cur')}${divAside({ ...p, amount: Number(p.amount) })}`;
   }
 
   // GGG's misc_filters, the subset that actually moves a price. Laid out down
@@ -403,6 +404,7 @@
     if (item.icon) {
       const iw = el('div', 'hd-icon-wrap');
       iw.innerHTML = `<img class="hd-icon" src="${esc(item.icon)}" alt="">` + pipsHtml(item.sockets);
+      if (item.iconFallback) iw.title = t('gear.artwork_missing');
       hw.appendChild(iw);
     }
     hw.appendChild(hdrMain);
@@ -780,9 +782,9 @@
       // arrow first, then the signed number. Two independent signals, so the row still
       // reads when the two hues are hard to tell apart or the palette is muted.
       const dl = d == null ? '<span class="pk-delta"></span>'
-        : `<span class="pk-delta ${d > 0 ? 'up' : 'down'}"><span class="pk-arrow">${d > 0 ? '↑' : '↓'}</span>${d > 0 ? '+' : ''}${d}</span>`;
+        : `<span class="pk-delta ${d > 0 ? 'up' : 'down'}"><span class="pk-arrow">${d > 0 ? '↑' : '↓'}</span>${d > 0 ? '+' : ''}${esc(d)}</span>`;
       return `<div class="pk-cmp" title="${esc(title)}"><span class="pk-cmp-lab">${lab}</span>`
-        + `<b>${c.val}</b>${dl}</div>`;
+        + `<b>${esc(c.val)}</b>${dl}</div>`;
     };
     // every value here reads from `tot`, never `t` - `t` is the translator, so `t.es`
     // and friends are undefined and cmpRow drops the row silently. That is exactly how
@@ -858,7 +860,7 @@
     // mod tiers an item can roll and is a real part of what people are paying for. On a
     // Wombgift it IS the price. Shown on every row that has one.
     if (l.ilvl != null) {
-      const lv = el('span', 'li-ilvl', 'i' + l.ilvl);
+      const lv = el('span', 'li-ilvl', 'i' + esc(l.ilvl));
       lv.title = t('item.listings.ilvl_title', { level: l.ilvl });
       nameLine.appendChild(lv);
     }

@@ -12,6 +12,9 @@ feedback and sample uploads are disabled. No installer for this fork has been
 published. The upstream download links below do **not** contain these features.
 Original POE2 VibeTools attribution and GPL-3.0-or-later licensing are retained.
 
+The local **3.0.7-barter.3** test build targets PoE2 **1.0.1** and Conquerors of
+Wraeclast. See [game compatibility and testing limits](docs/GAME-COMPATIBILITY.md).
+
 ### Fork maintenance instructions
 
 Repo-local agent **`upstream-release-maintainer`** reconciles newer upstream
@@ -32,6 +35,11 @@ Preparation and upstream draft publication need explicit scope/authorization.
 It keeps one draft per contribution, not one after every fork merge, and
 separates reusable changes from fork-only identity/update settings.
 
+Both PR flows require the repo-local Cloudflare **`security-audit`** skill's
+bounded diff review before publication. The MIT-licensed copy is pinned and
+documented in `.github/skills/security-audit/ORIGIN.md`. This adds no CI,
+automatic whole-codebase audit, public reporting, or publication permission.
+
 Definitions live in [the agent profile](.github/agents/upstream-release-maintainer.agent.md),
 [UI adaptation skill](.github/skills/adapt-direct-barter-ui/SKILL.md), and
 [fork PR skill](.github/skills/create-fork-pr/SKILL.md), plus the opt-in
@@ -51,6 +59,17 @@ Windows, built with Electron. It reads public data only — no game memory hooks
 **[Download & screenshots →](https://poe2-vibetools.github.io/poe2-currency-overlay/)**
 
 ## What it does
+
+### Character Gear (fork)
+
+- Select a paper-doll slot, paste its item and save. Includes weapon sets I
+  and II, life/mana flasks and six charms in a compact workspace.
+- Choose Resistances, Attributes, Life & Mana, Defences or Utility. Each stat
+  tile contains its value, colored slot tags and expandable source breakdown.
+- Inspect item modifiers and equipment adjustments, including ring bonuses.
+  Life/Mana recovery on kill stays in Life & Mana; skill-level bonuses appear
+  under Utility.
+  See [Character Gear usage](docs/CHARACTER-GEAR.md).
 
 ### Market Movers (fork)
 

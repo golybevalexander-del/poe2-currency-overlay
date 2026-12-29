@@ -107,6 +107,13 @@ profiles to make a smoke test pass. DOM/IPC verification is not an in-game test.
 
 # One draft per contribution, not per fork update
 
+Before staging or publication, run the required `security-audit` **diff review**
+gate described in `create-fork-pr` against the verified upstream base and the
+actual contribution head. Use the repo-local pinned skill and read-only review;
+do not substitute the fork's default branch or launch a whole-codebase audit.
+Resolve blockers, retain explicit review limitations, and do not post findings
+or enable CI without separate authorization.
+
 Before authorized publication, search upstream's existing PRs by verified head
 owner/branch and inspect base/head/state/draft:
 

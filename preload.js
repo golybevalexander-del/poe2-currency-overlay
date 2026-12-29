@@ -1,7 +1,12 @@
 const { contextBridge, ipcRenderer } = require('electron');
 
+const documentArgument = process.argv.find((arg) => arg.startsWith('--poe2-app-document='));
+const expectedDocument = documentArgument && decodeURIComponent(documentArgument.slice('--poe2-app-document='.length));
+if (expectedDocument && window.location.href.split(/[?#]/, 1)[0] === expectedDocument) {
 contextBridge.exposeInMainWorld('api', {
   getConfig: () => ipcRenderer.invoke('get-config'),
+  getGearLoadout: () => ipcRenderer.invoke('get-gear-loadout'),
+  saveGearLoadout: (loadout) => ipcRenderer.invoke('save-gear-loadout', loadout),
   saveBuckets: (buckets) => ipcRenderer.invoke('save-buckets', buckets),
   setLeague: (league) => ipcRenderer.invoke('set-league', league),
   setDefaults: (items, enabled) => ipcRenderer.invoke('set-defaults', items, enabled),
@@ -129,3 +134,4 @@ contextBridge.exposeInMainWorld('api', {
   onTrade2Wait: (cb) => ipcRenderer.on('trade2-wait', (_e, info) => cb(info)),
   writeClipboard: (text) => ipcRenderer.invoke('write-clipboard', text)
 });
+}

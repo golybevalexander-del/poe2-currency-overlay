@@ -63,6 +63,7 @@ export enum ItemCategory {
   Buckler = "Buckler",
   MapFragment = "MapFragment",
   Talisman = "Talisman",
+  Trap = "TrapTool",
   Augment = "Augment",
   Wombgift = "BrequelFruit",
 }
@@ -95,6 +96,7 @@ export const WEAPON_TWO_HANDED_MELEE = new Set([
 export const MARTIAL_WEAPON = new Set([
   ItemCategory.Bow,
   ItemCategory.Crossbow,
+  ItemCategory.Trap,
   ...WEAPON_ONE_HANDED_MELEE,
   ...WEAPON_TWO_HANDED_MELEE,
 ]);
